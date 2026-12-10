@@ -11,7 +11,7 @@
 
   function dishCard(d) {
     return `
-      <article class="dish-card fade-in">
+      <article class="dish-card fade-in" data-id="${d.id}">
         <img class="dish-card-image" src="${App.escapeHtml(d.image)}" alt="${App.escapeHtml(d.name)}" loading="lazy">
         <div class="dish-card-body">
           <h3>${App.escapeHtml(d.name)}</h3>
@@ -60,6 +60,7 @@
     }
     els.grid.innerHTML = items.map(dishCard).join('');
     App.refreshFadeIn();
+    App.bindDishCards(els.grid, items);
   }
 
   async function init() {

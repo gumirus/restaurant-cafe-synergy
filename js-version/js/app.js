@@ -168,6 +168,89 @@ const App = (() => {
     });
   }
 
+  /* ---------- Модалка блюда ---------- */
+  let dishModalEl = null;
+
+  function ensureDishModal() {
+    if (dishModalEl) return dishModalEl;
+
+    dishModalEl = document.createElement('div');
+    dishModalEl.className = 'dish-modal-overlay';
+    dishModalEl.id = 'dishModal';
+    dishModalEl.innerHTML = `
+      <div class="dish-modal-content">
+        <button class="dish-modal-close" type="button" aria-label="Закрыть">&times;</button>
+        <div class="dish-modal-layout">
+          <div class="dish-modal-image" id="dmImageBox">
+            <img src="" alt="" id="dmImage">
+            <div class="dish-modal-img-zoom">🔍</div>
+          </div>
+          <div class="dish-modal-info">
+            <h2 id="dmName"></h2>
+            <div class="dish-modal-meta">
+              <span class="dish-modal-weight" id="dmWeight"></span>
+              <span class="dish-modal-price" id="dmPrice"></span>
+            </div>
+            <div class="dish-modal-desc" id="dmDesc"></div>
+            <div class="dish-modal-ingredients">
+              <h4>🧂 Состав</h4>
+              <p id="dmIngredients"></p>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(dishModalEl);
+
+    dishModalEl.addEventListener('click', e => {
+      if (e.target === dishModalEl) closeDishModal();
+    });
+    dishModalEl.querySelector('.dish-modal-close').addEventListener('click', closeDishModal);
+
+    /* Клик по фото — увеличение */
+    const imgBox = dishModalEl.querySelector('#dmImageBox');
+    imgBox.addEventListener('click', () => imgBox.classList.toggle('zoomed'));
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && dishModalEl.classList.contains('active')) closeDishModal();
+    });
+
+    return dishModalEl;
+  }
+
+  function openDishModal(dish) {
+    const el = ensureDishModal();
+    el.querySelector('#dmImage').src = dish.image || 'images/placeholder.jpg';
+    el.querySelector('#dmImage').alt = dish.name;
+    el.querySelector('#dmName').textContent = dish.name;
+    el.querySelector('#dmWeight').textContent = dish.weight || '';
+    el.querySelector('#dmPrice').textContent = formatPrice(dish.price);
+    el.querySelector('#dmDesc').textContent = dish.description || 'Описание отсутствует';
+    el.querySelector('#dmIngredients').textContent = dish.ingredients || 'Состав уточняйте у официанта';
+    el.querySelector('#dmImageBox').classList.remove('zoomed');
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDishModal() {
+    if (!dishModalEl) return;
+    dishModalEl.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function bindDishCards(container, dishes) {
+    if (!container) return;
+    container.querySelectorAll('.dish-card').forEach(card => {
+      const id = Number(card.dataset.id);
+      const dish = dishes.find(d => d.id === id);
+      if (!dish) return;
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', e => {
+        if (e.target.closest('.btn')) return;
+        openDishModal(dish);
+      });
+    });
+  }
+
   function init() {
     highlightNav();
     initAnchorNav();
@@ -178,5 +261,5 @@ const App = (() => {
 
   document.addEventListener('DOMContentLoaded', init);
 
-  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn };
+  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn, openDishModal, closeDishModal, bindDishCards };
 })();

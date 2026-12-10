@@ -10,7 +10,7 @@
   /* Карточка блюда */
   function dishCard(d) {
     return `
-      <article class="dish-card fade-in">
+      <article class="dish-card fade-in" data-id="${d.id}">
         <img class="dish-card-image" src="${App.escapeHtml(d.image)}" alt="${App.escapeHtml(d.name)}" loading="lazy">
         <div class="dish-card-body">
           <h3>${App.escapeHtml(d.name)}</h3>
@@ -159,6 +159,8 @@
       renderPopular(menuData.dishes);
       renderTeam(menuData.team || []);
       App.refreshFadeIn();
+      App.bindDishCards(document.getElementById('specialsGrid'), menuData.dishes);
+      App.bindDishCards(document.getElementById('popularDishes'), menuData.dishes);
     } catch (err) {
       console.error('Не удалось загрузить данные:', err);
     }

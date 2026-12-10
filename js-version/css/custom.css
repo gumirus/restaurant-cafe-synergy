@@ -486,3 +486,230 @@
     text-transform: uppercase;
     letter-spacing: 1px;
 }
+
+
+/* ========== МОДАЛКА БЛЮДА ========== */
+.dish-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0,0,0,0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .3s ease, visibility .3s ease;
+    backdrop-filter: blur(4px);
+}
+
+.dish-modal-overlay.active { visibility: visible; opacity: 1; }
+
+.dish-modal-content {
+    background: var(--color-bg-card, #fff);
+    border-radius: 20px;
+    max-width: 780px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+    transform: scale(0.92) translateY(20px);
+    transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dish-modal-overlay.active .dish-modal-content {
+    transform: scale(1) translateY(0);
+}
+
+.dish-modal-close {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: rgba(0,0,0,0.45);
+    border: none;
+    color: #fff;
+    font-size: 28px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 2;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    transition: background .2s;
+}
+
+.dish-modal-close:hover { background: rgba(0,0,0,0.75); }
+
+.dish-modal-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.dish-modal-image {
+    position: relative;
+    background: #f5f0e8;
+    min-height: 380px;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: 20px 0 0 20px;
+}
+
+.dish-modal-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s ease;
+    cursor: zoom-in;
+}
+
+.dish-modal-image.zoomed img {
+    transform: scale(1.8);
+    cursor: zoom-out;
+}
+
+.dish-modal-img-zoom {
+    position: absolute;
+    bottom: 14px;
+    right: 14px;
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 18px;
+    pointer-events: none;
+}
+
+.dish-modal-info {
+    padding: 34px 30px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.dish-modal-info h2 {
+    font-family: var(--font-heading, serif);
+    font-size: 28px;
+    color: var(--color-text, #2D2D2D);
+    margin: 0;
+}
+
+.dish-modal-meta {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--color-border, #E8E0D6);
+}
+
+.dish-modal-weight {
+    color: var(--color-text-light, #7A7A7A);
+    font-size: 14px;
+}
+
+.dish-modal-price {
+    font-family: var(--font-heading, serif);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--color-primary, #D4A853);
+    margin-left: auto;
+}
+
+.dish-modal-desc {
+    color: var(--color-text, #2D2D2D);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.dish-modal-ingredients {
+    background: var(--color-bg-section, #F8F5F0);
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-top: 4px;
+}
+
+.dish-modal-ingredients h4 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--color-primary, #D4A853);
+    margin-bottom: 6px;
+}
+
+.dish-modal-ingredients p {
+    font-size: 14px;
+    color: var(--color-text-light, #7A7A7A);
+    margin: 0;
+}
+
+.dish-card-image, .dish-card-body h3 {
+    cursor: pointer;
+}
+
+@media (max-width: 720px) {
+    .dish-modal-layout { grid-template-columns: 1fr; }
+    .dish-modal-image { min-height: 260px; border-radius: 20px 20px 0 0; }
+    .dish-modal-info { padding: 24px 22px; }
+    .dish-modal-info h2 { font-size: 23px; }
+}
+
+
+/* ========== ЦЕНТРИРОВАНИЕ: фильтры, заголовки, контент ========== */
+.menu-filters {
+    justify-content: center;
+}
+
+.filter-chips {
+    justify-content: center;
+}
+
+.menu-search {
+    flex: 0 1 320px;
+}
+
+.results-count {
+    text-align: center;
+}
+
+.page-head,
+.section-title,
+.section-subtitle {
+    text-align: center;
+}
+
+.dishes-grid,
+.specials-grid {
+    justify-items: center;
+}
+
+.dish-card {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* Карточки блюд: центрируем содержимое */
+.dish-card-body {
+    text-align: left;
+}
+
+.dish-card-footer {
+    align-items: center;
+}
+
+/* Меню-страница: отступ сверху под фиксированную шапку */
+.menu-section {
+    padding-top: 120px !important;
+}
+
+@media (max-width: 720px) {
+    .menu-search { flex: 1 1 100%; }
+    .dish-card { max-width: 100%; }
+}
