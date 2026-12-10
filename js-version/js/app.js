@@ -313,7 +313,8 @@ const App = (() => {
     if (!holder) return;
 
     const session = storage.get('tk_session', null);
-    const link = holder.querySelector('a');
+    /* ищем именно ссылку «Войти», не трогая корзину и другие кнопки */
+    const link = holder.querySelector('a[href="login.html"], a.user-link');
     if (!link) return;
 
     if (session && session.name) {

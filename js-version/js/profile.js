@@ -32,7 +32,9 @@
     bindAvatarUpload();
     bindTabs();
     renderBookings();
+    renderOrders();
     renderReviews();
+    bindNewBooking();
     fillSettings();
     bindSettings();
     bindLogout();
@@ -333,6 +335,102 @@
       App.toast('Аккаунт удалён');
       setTimeout(() => location.href = 'index.html', 900);
     });
+  }
+
+
+  /* ---------- Новое бронирование из профиля ---------- */
+  function bindNewBooking() {
+    const btn = document.getElementById('newBookingBtn');
+    const modal = document.getElementById('bookingModal');
+    const form = document.getElementById('modalBookingForm');
+    if (!btn || !modal || !form) return;
+
+    const dateInput = document.getElementById('mDate');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.min = today;
+    dateInput.value = today;
+
+    const open = () => {
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    };
+    const close = () => {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    };
+
+    btn.addEventListener('click', open);
+    document.getElementById('closeBookingModal').addEventListener('click', close);
+    modal.addEventListener('click', e => { if (e.target === modal) close(); });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && modal.classList.contains('active')) close();
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+
+      const date = document.getElementById('mDate').value;
+      const time = document.getElementById('mTime').value;
+      const guests = Number(document.getElementById('mGuests').value);
+
+      if (!date || date < today) { App.toast('Выберите корректную дату', 'error'); return; }
+      if (!time) { App.toast('Укажите время', 'error'); return; }
+      if (guests < 1 || guests > 20) { App.toast('Гостей от 1 до 20', 'error'); return; }
+
+      const booking = {
+        id: Date.now(),
+        name: currentUser()?.name || session.name || 'Гость',
+        phone: currentUser()?.phone || '',
+        date, time, guests,
+        zone: document.getElementById('mZone').value,
+        comment: document.getElementById('mComment').value.trim()
+      };
+
+      const list = App.storage.get(BOOKINGS_KEY, []);
+      App.storage.set(BOOKINGS_KEY, [...list, booking]);
+
+      form.reset();
+      dateInput.value = today;
+      close();
+      renderBookings();
+      App.toast('Столик забронирован!');
+    });
+  }
+
+  /* ---------- Мои заказы ---------- */
+  function renderOrders() {
+    const box = document.getElementById('ordersList');
+    if (!box) return;
+
+    const orders = App.storage.get('tk_orders', []);
+    if (!orders.length) {
+      box.innerHTML = `
+        <div class="empty-block">
+          <div class="empty-icon">🛒</div>
+          <h3>Заказов пока нет</h3>
+          <p>Выберите блюда в меню и оформите заказ</p>
+          <a href="menu.html" class="btn">Перейти в меню</a>
+        </div>`;
+      return;
+    }
+
+    box.innerHTML = orders
+      .sort((a, b) => (b.created || '').localeCompare(a.created || ''))
+      .map(o => `
+        <div class="profile-order">
+          <div class="po-head">
+            <div class="po-number">Заказ №${o.id}</div>
+            <span class="po-status">${o.status || 'Принят'}</span>
+          </div>
+          <div class="po-items">
+            ${(o.items || []).map(i => `
+              <div class="po-item">
+                <span>${App.escapeHtml(i.name)} × ${i.qty}</span>
+                <span>${App.formatPrice(i.price * i.qty)}</span>
+              </div>`).join('')}
+          </div>
+          <div class="po-total">Итого: <strong>${App.formatPrice(o.total)}</strong></div>
+        </div>`).join('');
   }
 
   document.addEventListener('DOMContentLoaded', init);

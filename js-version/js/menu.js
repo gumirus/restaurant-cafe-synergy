@@ -20,6 +20,7 @@
             <span class="price">${App.formatPrice(d.price)}</span>
             <span class="weight">${App.escapeHtml(d.weight)}</span>
           </div>
+          <button type="button" class="btn btn-cart" data-add-cart="${d.id}">В корзину</button>
         </div>
       </article>`;
   }
@@ -59,6 +60,7 @@
       return;
     }
     els.grid.innerHTML = items.map(dishCard).join('');
+    App.currentDishes = state.all;
     App.refreshFadeIn();
     App.bindDishCards(els.grid, items);
   }

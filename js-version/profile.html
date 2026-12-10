@@ -68,13 +68,27 @@
 
         <div class="profile-tabs">
             <button class="profile-tab active" data-tab="bookings">📅 Мои бронирования</button>
+            <button class="profile-tab" data-tab="orders">🛒 Мои заказы</button>
             <button class="profile-tab" data-tab="reviews">💬 Мои отзывы</button>
             <button class="profile-tab" data-tab="settings">✏️ Мой профиль</button>
         </div>
 
         <!-- Бронирования -->
         <section class="profile-panel active" id="panel-bookings">
+            <div class="panel-head">
+                <h3>Мои бронирования</h3>
+                <button type="button" class="btn-add" id="newBookingBtn">+ Новое бронирование</button>
+            </div>
             <div id="bookingsList"></div>
+        </section>
+
+        <!-- Заказы -->
+        <section class="profile-panel" id="panel-orders">
+            <div class="panel-head">
+                <h3>Мои заказы</h3>
+                <a href="menu.html" class="btn-add">+ Заказать блюда</a>
+            </div>
+            <div id="ordersList"></div>
         </section>
 
         <!-- Отзывы -->
@@ -137,6 +151,48 @@
     </div>
 
 </main>
+
+<!-- Модалка нового бронирования -->
+<div class="modal-overlay" id="bookingModal">
+    <div class="modal-box">
+        <button class="modal-close" type="button" id="closeBookingModal">&times;</button>
+        <h2 class="modal-title">Новое бронирование</h2>
+        <form id="modalBookingForm" novalidate>
+            <div class="form-row">
+                <div class="field">
+                    <label for="mDate">Дата *</label>
+                    <input type="date" id="mDate" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="mTime">Время *</label>
+                    <input type="time" id="mTime" min="10:00" max="23:00" required>
+                    <div class="field-error"></div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="field">
+                    <label for="mGuests">Гостей *</label>
+                    <input type="number" id="mGuests" min="1" max="20" value="2" required>
+                    <div class="field-error"></div>
+                </div>
+                <div class="field">
+                    <label for="mZone">Зона</label>
+                    <select id="mZone">
+                        <option value="dining">Основной зал</option>
+                        <option value="terrace">Терраса</option>
+                        <option value="vip">VIP-зона</option>
+                    </select>
+                </div>
+            </div>
+            <div class="field">
+                <label for="mComment">Пожелания</label>
+                <textarea id="mComment" rows="2" placeholder="Столик у окна, детский стул…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-block">Забронировать</button>
+        </form>
+    </div>
+</div>
 
 <footer class="footer">
     <div class="container">
