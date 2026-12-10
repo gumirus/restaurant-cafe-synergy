@@ -234,7 +234,13 @@
       menuData = await App.loadJson('data/menu.json');
       renderSpecials(menuData.dishes);
       renderPopular(menuData.dishes);
-      renderTeam(menuData.team || []);
+      /* если админ правил команду — берём её */
+      let team = menuData.team || [];
+      try {
+        const saved = JSON.parse(localStorage.getItem('tk_team') || 'null');
+        if (Array.isArray(saved) && saved.length) team = saved;
+      } catch (e) { /* ignore */ }
+      renderTeam(team);
 
       App.refreshFadeIn();
       App.bindDishCards(document.getElementById('specialsGrid'), menuData.dishes);
