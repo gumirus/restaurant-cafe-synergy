@@ -1533,3 +1533,450 @@
     .cart-panel { width: 100%; }
     .modal-box { padding: 24px 20px; }
 }
+
+
+/* ========== ЗАГОЛОВОК СТРАНИЦЫ (hero) ========== */
+.page-hero {
+    padding: 150px 0 60px;
+    background: linear-gradient(135deg, #2D2D2D 0%, #1a0f0a 100%);
+    text-align: center;
+}
+
+.page-hero h1 {
+    font-family: var(--font-heading, serif);
+    font-size: 2.8rem;
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.page-hero p {
+    color: #B8B8B8;
+    font-size: 1.05rem;
+}
+
+/* ========== НОВОСТИ ========== */
+.news-section { padding: 70px 0 90px; }
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 28px;
+}
+
+.news-card {
+    background: #fff;
+    border: 1px solid var(--color-border, #E8E0D6);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform .3s, box-shadow .3s;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.12);
+}
+
+.news-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-card-body {
+    padding: 20px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-date {
+    color: var(--color-primary, #D4A853);
+    font-size: .82rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.news-card-body h3 {
+    font-family: var(--font-heading, serif);
+    color: var(--color-text, #2D2D2D);
+    margin: 10px 0;
+    font-size: 1.2rem;
+    line-height: 1.35;
+}
+
+.news-card-body p {
+    color: var(--color-text-light, #7A7A7A);
+    font-size: .92rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    flex: 1;
+}
+
+.news-btn {
+    align-self: flex-start;
+    cursor: pointer;
+}
+
+.btn-small {
+    padding: 8px 18px;
+    font-size: 13px;
+}
+
+/* Модалка новости */
+.news-modal-box {
+    background: #fff;
+    max-width: 620px;
+}
+
+.modal-image {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    display: block;
+}
+
+.news-modal-box .news-date { display: block; margin-bottom: 8px; }
+
+.news-modal-box h2 {
+    font-family: var(--font-heading, serif);
+    color: var(--color-text, #2D2D2D);
+    font-size: 1.5rem;
+    margin-bottom: 14px;
+    line-height: 1.3;
+}
+
+.news-modal-box p {
+    color: var(--color-text-light, #6E6E6E);
+    line-height: 1.75;
+    font-size: .96rem;
+}
+
+/* ========== АКЦИИ ========== */
+.promotions-section { padding: 70px 0 90px; }
+
+.promo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+    gap: 26px;
+}
+
+.promo-card {
+    background: #fff;
+    border: 1px solid var(--color-border, #E8E0D6);
+    border-radius: 16px;
+    padding: 28px 26px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .3s, box-shadow .3s;
+    box-shadow: 0 4px 18px rgba(0,0,0,.05);
+}
+
+.promo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 34px rgba(0,0,0,.12);
+}
+
+.promo-primary {
+    background: linear-gradient(135deg, #fff 0%, #FFF8EC 100%);
+    border-color: var(--color-primary, #D4A853);
+    box-shadow: 0 6px 24px rgba(212,168,83,.22);
+}
+
+.promo-badge {
+    display: inline-block;
+    background: rgba(212,168,83,.14);
+    color: #A8792B;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.promo-primary .promo-badge {
+    background: var(--color-primary, #D4A853);
+    color: #fff;
+}
+
+.promo-card h3 {
+    font-family: var(--font-heading, serif);
+    font-size: 1.32rem;
+    color: var(--color-text, #2D2D2D);
+    margin-bottom: 10px;
+}
+
+.promo-card p {
+    color: var(--color-text-light, #7A7A7A);
+    font-size: .95rem;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.promo-meta {
+    font-size: 12.5px;
+    color: #A8792B;
+    font-weight: 600;
+    padding-top: 14px;
+    border-top: 1px solid rgba(212,168,83,.25);
+}
+
+@media (max-width: 600px) {
+    .page-hero { padding: 120px 0 44px; }
+    .page-hero h1 { font-size: 2rem; }
+    .news-grid, .promo-grid { grid-template-columns: 1fr; gap: 20px; }
+    .news-section, .promotions-section { padding: 44px 0 60px; }
+    .modal-image { height: 190px; }
+}
+
+
+/* ========== О НАС: история ========== */
+.about { padding: 70px 0; }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.about-image-wrapper {
+    position: relative;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 18px 50px rgba(0,0,0,.18);
+}
+
+.about-image-wrapper img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    display: block;
+}
+
+.about-image-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(0,0,0,.35) 100%);
+    pointer-events: none;
+}
+
+.about-text h2 {
+    font-family: var(--font-heading, serif);
+    font-size: 2.1rem;
+    color: var(--color-text, #2D2D2D);
+    margin-bottom: 18px;
+}
+
+.about-text h2 span { color: var(--color-primary, #D4A853); }
+
+.about-text p {
+    color: var(--color-text-light, #6E6E6E);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 14px;
+}
+
+.about-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.about-feature {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(212,168,83,.1);
+    border: 1px solid rgba(212,168,83,.3);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13.5px;
+    color: #8A6520;
+    font-weight: 500;
+}
+
+.feature-icon { font-size: 16px; }
+
+/* ========== ШЕФ-ПОВАР ========== */
+.chef-section {
+    padding: 60px 0 80px;
+    background: linear-gradient(180deg, #FFFDF9 0%, #F8F5F0 100%);
+}
+
+.chef-grid {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 56px;
+    align-items: center;
+}
+
+.chef-photo-wrap {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 54px rgba(0,0,0,.2);
+    position: relative;
+}
+
+.chef-photo {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+}
+
+.chef-label {
+    display: inline-block;
+    background: var(--color-primary, #D4A853);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+}
+
+.chef-text h2 {
+    font-family: var(--font-heading, serif);
+    font-size: 2.4rem;
+    color: var(--color-text, #2D2D2D);
+    margin-bottom: 6px;
+}
+
+.chef-sub {
+    color: var(--color-primary, #D4A853);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.chef-text p {
+    color: var(--color-text-light, #6E6E6E);
+    line-height: 1.8;
+    font-size: 1rem;
+    margin-bottom: 14px;
+}
+
+.chef-facts {
+    display: flex;
+    gap: 30px;
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid var(--color-border, #E8E0D6);
+    flex-wrap: wrap;
+}
+
+.chef-fact strong {
+    display: block;
+    font-family: var(--font-heading, serif);
+    font-size: 1.9rem;
+    color: var(--color-primary, #D4A853);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.chef-fact span {
+    font-size: 12.5px;
+    color: var(--color-text-light, #7A7A7A);
+}
+
+/* ========== КОМАНДА (about) ========== */
+.team-section { padding: 70px 0 80px; }
+
+/* ========== FAQ ========== */
+.faq-section { padding: 0 0 90px; }
+
+.faq-list {
+    max-width: 760px;
+    margin: 30px auto 0;
+}
+
+.faq-item {
+    background: #fff;
+    border: 1px solid var(--color-border, #E8E0D6);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    transition: box-shadow .25s;
+}
+
+.faq-item.open {
+    box-shadow: 0 8px 26px rgba(0,0,0,.08);
+    border-color: var(--color-primary, #D4A853);
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text, #2D2D2D);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+
+.faq-question::after {
+    content: '+';
+    color: var(--color-primary, #D4A853);
+    font-size: 1.5rem;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: transform .25s;
+}
+
+.faq-item.open .faq-question::after {
+    content: '−';
+    transform: rotate(180deg);
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    padding: 0 24px;
+    color: var(--color-text-light, #6E6E6E);
+    font-size: .95rem;
+    line-height: 1.75;
+    transition: max-height .3s ease, padding .3s ease;
+}
+
+.faq-item.open .faq-answer {
+    max-height: 320px;
+    padding: 0 24px 20px;
+}
+
+@media (max-width: 980px) {
+    .about-grid { grid-template-columns: 1fr; gap: 30px; }
+    .about-image-wrapper img { height: 320px; }
+    .chef-grid { grid-template-columns: 1fr; gap: 30px; }
+    .chef-photo { height: 400px; }
+}
+
+@media (max-width: 600px) {
+    .about { padding: 44px 0; }
+    .about-text h2 { font-size: 1.6rem; }
+    .chef-text h2 { font-size: 1.8rem; }
+    .chef-photo { height: 340px; }
+    .chef-facts { gap: 20px; }
+    .chef-fact strong { font-size: 1.5rem; }
+    .team-section { padding: 44px 0 56px; }
+    .faq-section { padding-bottom: 56px; }
+}

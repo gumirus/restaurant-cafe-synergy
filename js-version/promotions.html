@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Акции — Точка Кипения</title>
+    <meta name="description" content="Специальные предложения и скидки ресторана «Точка Кипения».">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <picture>
+                <source media="(max-width: 900px)" srcset="images/logo-icon.svg">
+                <img src="images/logo.svg" alt="Точка Кипения" height="50">
+            </picture>
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html" class="active">Акции</a></li>
+                <li><a href="about.html">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn-outline cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>Акции</h1>
+            <p>Специальные предложения и скидки Точка Кипения</p>
+        </div>
+    </section>
+
+    <section class="promotions-section">
+        <div class="container">
+            <div class="promo-grid">
+
+                <div class="promo-card promo-primary fade-in">
+                    <div class="promo-badge">🔥 Горячее предложение</div>
+                    <h3>Счастливые часы</h3>
+                    <p>Скидка 20% на все напитки с 14:00 до 16:00 в будние дни</p>
+                    <div class="promo-meta">Действует до 31 июля 2026</div>
+                </div>
+
+                <div class="promo-card fade-in">
+                    <div class="promo-badge">🎉 Акция</div>
+                    <h3>День рождения</h3>
+                    <p>Именинникам — скидка 15% на весь счёт и десерт в подарок</p>
+                    <div class="promo-meta">При предъявлении паспорта</div>
+                </div>
+
+                <div class="promo-card fade-in">
+                    <div class="promo-badge">🍕 Комбо</div>
+                    <h3>Бизнес-ланч</h3>
+                    <p>Суп + горячее + напиток всего за 590 ₽ с 12:00 до 15:00</p>
+                    <div class="promo-meta">По будням</div>
+                </div>
+
+                <div class="promo-card fade-in">
+                    <div class="promo-badge">🥂 Для двоих</div>
+                    <h3>Романтический ужин</h3>
+                    <p>Сет из 3 блюд + бутылка вина за 2990 ₽ на двоих</p>
+                    <div class="promo-meta">По предварительному бронированию</div>
+                </div>
+
+                <div class="promo-card fade-in">
+                    <div class="promo-badge">🎓 Студентам</div>
+                    <h3>Студенческая скидка</h3>
+                    <p>Скидка 10% при предъявлении студенческого билета</p>
+                    <div class="promo-meta">Круглый год</div>
+                </div>
+
+                <div class="promo-card fade-in">
+                    <div class="promo-badge">☕ Завтраки</div>
+                    <h3>Утреннее меню</h3>
+                    <p>Кофе в подарок к каждому завтраку с 8:00 до 11:00</p>
+                    <div class="promo-meta">Ежедневно</div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© 2026 Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+</body>
+</html>

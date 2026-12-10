@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Точка Кипения</title>
+    <meta name="description" content="История, шеф-повар и команда ресторана «Точка Кипения».">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <picture>
+                <source media="(max-width: 900px)" srcset="images/logo-icon.svg">
+                <img src="images/logo.svg" alt="Точка Кипения" height="50">
+            </picture>
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html">Меню</a></li>
+                <li><a href="news.html">Новости</a></li>
+                <li><a href="promotions.html">Акции</a></li>
+                <li><a href="about.html" class="active">О нас</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#" class="btn-outline cart-btn" id="cartBtn">🛒<span class="cart-badge" id="cartBadge" style="display:none">0</span></a>
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="page-hero">
+        <div class="container">
+            <h1>О нашем ресторане</h1>
+            <p>История, миссия и команда Точка Кипения</p>
+        </div>
+    </section>
+
+    <!-- Наша история -->
+    <section class="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <div class="about-image-wrapper">
+                        <img src="images/about.jpg" alt="О ресторане">
+                        <div class="about-image-overlay"></div>
+                    </div>
+                </div>
+                <div class="about-text fade-in">
+                    <h2>Наша <span>история</span></h2>
+                    <p>Точка Кипения открыл свои двери в 2011 году. За 15 лет мы прошли путь
+                       от небольшого кафе до ресторана премиум-класса, завоевав признание гостей
+                       и профессиональные награды.</p>
+                    <p>Наша философия — использовать только свежие продукты от местных фермеров,
+                       сочетать классические рецепты с современными гастрономическими трендами
+                       и создавать атмосферу, в которую хочется возвращаться.</p>
+                    <div class="about-features">
+                        <div class="about-feature">
+                            <span class="feature-icon">🥩</span>
+                            <span>Свежие продукты</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">👨‍🍳</span>
+                            <span>Шеф-повара из Европы</span>
+                        </div>
+                        <div class="about-feature">
+                            <span class="feature-icon">🍷</span>
+                            <span>Винная карта</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Шеф-повар -->
+    <section class="chef-section" id="chef">
+        <div class="container">
+            <div class="chef-grid">
+                <div class="chef-photo-wrap fade-in">
+                    <img class="chef-photo" src="images/team/1-chef.jpg" alt="Антонио Бьянки">
+                </div>
+                <div class="chef-text fade-in">
+                    <span class="chef-label">Наш шеф-повар</span>
+                    <h2>Антонио Бьянки</h2>
+                    <p class="chef-sub">15 лет опыта в ресторанах Мишлен</p>
+                    <p>Антонио родился в Милане и начал карьеру на кухне семейной траттории.
+                       Учился в кулинарной школе «Gambero Rosso», работал в ресторанах
+                       с двумя звёздами Мишлен в Милане и Париже.</p>
+                    <p>В «Точку Кипения» пришёл в 2018 году и с тех пор отвечает за всё меню
+                       ресторана — от сезонных новинок до классической карты. Автор
+                       фирменных блюд: тальятелле с белыми грибами и трюфельный ризотто.</p>
+                    <div class="chef-facts">
+                        <div class="chef-fact">
+                            <strong>15</strong>
+                            <span>лет опыта</span>
+                        </div>
+                        <div class="chef-fact">
+                            <strong>2★</strong>
+                            <span>Мишлен (прошлый опыт)</span>
+                        </div>
+                        <div class="chef-fact">
+                            <strong>2018</strong>
+                            <span>в нашей команде</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Команда -->
+    <section class="team-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Наша <span>команда</span></h2>
+            <p class="section-subtitle fade-in">Профессионалы, которые создают для вас кулинарные шедевры</p>
+            <div class="team-grid" id="teamGrid"></div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq-section">
+        <div class="container">
+            <h2 class="section-title fade-in">Часто задаваемые <span>вопросы</span></h2>
+            <p class="section-subtitle fade-in">Ответы на популярные вопросы гостей</p>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <button class="faq-question" type="button">Как забронировать столик?</button>
+                    <div class="faq-answer">Вы можете забронировать столик через форму на сайте,
+                        по телефону +7 (999) 123-45-67 или написав нам на email.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button">Есть ли у вас доставка?</button>
+                    <div class="faq-answer">Да, мы доставляем блюда по Москве в пределах МКАД.
+                        Минимальная сумма заказа — 1500 ₽.</div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question" type="button">Работаете ли вы в праздничные дни?</button>
+                    <div class="faq-answer">Да, мы работаем ежедневно с 10:00 до 23:00,
+                        включая выходные и праздничные дни.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© 2026 Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/about.js"></script>
+</body>
+</html>
