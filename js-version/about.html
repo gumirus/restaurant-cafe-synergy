@@ -89,42 +89,6 @@
         </div>
     </section>
 
-    <!-- Шеф-повар -->
-    <section class="chef-section" id="chef">
-        <div class="container">
-            <div class="chef-grid">
-                <div class="chef-photo-wrap fade-in">
-                    <img class="chef-photo" src="images/team/1-chef.jpg" alt="Антонио Бьянки">
-                </div>
-                <div class="chef-text fade-in">
-                    <span class="chef-label">Наш шеф-повар</span>
-                    <h2>Антонио Бьянки</h2>
-                    <p class="chef-sub">15 лет опыта в ресторанах Мишлен</p>
-                    <p>Антонио родился в Милане и начал карьеру на кухне семейной траттории.
-                       Учился в кулинарной школе «Gambero Rosso», работал в ресторанах
-                       с двумя звёздами Мишлен в Милане и Париже.</p>
-                    <p>В «Точку Кипения» пришёл в 2018 году и с тех пор отвечает за всё меню
-                       ресторана — от сезонных новинок до классической карты. Автор
-                       фирменных блюд: тальятелле с белыми грибами и трюфельный ризотто.</p>
-                    <div class="chef-facts">
-                        <div class="chef-fact">
-                            <strong>15</strong>
-                            <span>лет опыта</span>
-                        </div>
-                        <div class="chef-fact">
-                            <strong>2★</strong>
-                            <span>Мишлен (прошлый опыт)</span>
-                        </div>
-                        <div class="chef-fact">
-                            <strong>2018</strong>
-                            <span>в нашей команде</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
     <!-- Команда -->
     <section class="team-section">
         <div class="container">
@@ -159,6 +123,26 @@
         </div>
     </section>
 </main>
+
+
+<!-- Модалка члена команды -->
+<div class="modal-overlay" id="memberModal">
+    <div class="modal-box member-modal-box">
+        <button class="modal-close" type="button" id="closeMemberModal">&times;</button>
+        <div class="member-modal-grid">
+            <div class="member-modal-photo">
+                <img id="mmPhoto" src="" alt="">
+            </div>
+            <div class="member-modal-info">
+                <span class="chef-label" id="mmLabel">Наша команда</span>
+                <h2 id="mmName"></h2>
+                <p class="member-role" id="mmRole"></p>
+                <div class="member-bio" id="mmBio"></div>
+                <div class="member-facts" id="mmFacts"></div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <footer class="footer">
     <div class="container">

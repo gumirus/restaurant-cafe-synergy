@@ -39,6 +39,57 @@
   }
 
   /* Команда */
+  const TEAM_BIO = {
+    'Антонио Бьянки': {
+      label: 'Наш шеф-повар',
+      bio: [
+        'Антонио родился в Милане и начал карьеру на кухне семейной траттории. Учился в кулинарной школе «Gambero Rosso», работал в ресторанах с двумя звёздами Мишлен в Милане и Париже.',
+        'В «Точку Кипения» пришёл в 2018 году и с тех пор отвечает за всё меню ресторана — от сезонных новинок до классической карты. Автор фирменных блюд: тальятелле с белыми грибами и трюфельный ризотто.'
+      ],
+      facts: [
+        { value: '15', label: 'лет опыта' },
+        { value: '2★', label: 'Мишлен (прошлый опыт)' },
+        { value: '2018', label: 'в нашей команде' }
+      ]
+    },
+    'Анастасия Костюренко': {
+      label: 'Су-шеф',
+      bio: [
+        'Анастасия окончила кулинарный колледж в Москве и стажировалась в Болонье, где изучала традиционную пасту и соусы северной Италии.',
+        'В «Точке Кипения» отвечает за горячий цех и работу смены в отсутствие шефа. Ведёт авторские мастер-классы по приготовлению пасты и пиццы.'
+      ],
+      facts: [
+        { value: '12', label: 'лет опыта' },
+        { value: '3', label: 'года в команде' },
+        { value: '40+', label: 'мастер-классов' }
+      ]
+    },
+    'Дмитрий Волков': {
+      label: 'Кондитер',
+      bio: [
+        'Дмитрий начинал как домашний кондитер, затем работал в нескольких московских пекарнях и ресторанах авторской кухни.',
+        'Разработал всю десертную карту «Точки Кипения» — от классического тирамису до сезонных десертов с ягодами. Его лимонный тарт входит в топ позиций меню.'
+      ],
+      facts: [
+        { value: '8', label: 'лет опыта' },
+        { value: '12', label: 'авторских десертов' },
+        { value: '2021', label: 'в нашей команде' }
+      ]
+    },
+    'Елена Преображенская': {
+      label: 'Сомелье',
+      bio: [
+        'Елена — сертифицированный сомелье, выпускница школы вина в Тбилиси. Стажировалась на винодельнях Тосканы и Бордо.',
+        'Отвечает за винную карту ресторана — более 80 позиций — и помогает гостям подобрать вино к каждому блюду. Проводит вечера дегустаций.'
+      ],
+      facts: [
+        { value: '10', label: 'лет опыта' },
+        { value: '80+', label: 'позиций в винной карте' },
+        { value: '2019', label: 'в нашей команде' }
+      ]
+    }
+  };
+
   function renderTeam(team) {
     const grid = document.getElementById('teamGrid');
     if (!grid) return;
@@ -47,18 +98,29 @@
       return `
       <div class="team-card fade-in${isChef ? ' team-card-link' : ''}"
            ${isChef ? 'data-chef="1" title="Открыть страницу шефа"' : ''}>
-        <div class="team-photo"><img src="${App.escapeHtml(m.photo)}" alt="${App.escapeHtml(m.name)}" loading="lazy"></div>
+        <div class="team-photo">
+          <img src="${App.escapeHtml(m.photo)}" alt="${App.escapeHtml(m.name)}" loading="lazy">
+          <span class="team-hint">Подробнее</span>
+        </div>
         <h3>${App.escapeHtml(m.name)}</h3>
         <p class="team-role">${App.escapeHtml(m.role)}</p>
         <p class="team-exp">${App.escapeHtml(m.experience)}</p>
-        ${isChef ? '<span class="team-more">О шефе →</span>' : ''}
       </div>`;
     }).join('');
 
-    /* Клик по шефу — на его страницу */
-    grid.querySelectorAll('[data-chef]').forEach(card => {
+    /* Клик — модалка с описанием (модалка из app.js) */
+    grid.querySelectorAll('.team-card').forEach((card, i) => {
+      card.style.cursor = 'pointer';
+      card.classList.add('team-card-click');
       card.addEventListener('click', () => {
-        location.href = 'about.html#chef';
+        const member = team[i];
+        if (!member) return;
+        const extra = TEAM_BIO[member.name] || {};
+        App.openTeamModal({
+          ...member,
+          bio: extra.bio || [],
+          facts: extra.facts || []
+        });
       });
     });
   }
@@ -170,10 +232,10 @@
       renderSpecials(menuData.dishes);
       renderPopular(menuData.dishes);
       renderTeam(menuData.team || []);
+
       App.refreshFadeIn();
       App.bindDishCards(document.getElementById('specialsGrid'), menuData.dishes);
       App.bindDishCards(document.getElementById('popularDishes'), menuData.dishes);
-      App.bindTeamCards(document.getElementById('teamGrid'), menuData.team || []);
     } catch (err) {
       console.error('Не удалось загрузить данные:', err);
     }

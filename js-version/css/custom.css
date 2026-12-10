@@ -2540,3 +2540,311 @@
 @media (hover: none) {
     .team-card-link .team-more { opacity: 1; transform: none; }
 }
+
+
+/* ========== КОМАНДА: карточка с модалкой ========== */
+.team-card-click {
+    cursor: pointer;
+}
+
+.team-photo {
+    position: relative;
+    overflow: hidden;
+}
+
+.team-hint {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent, rgba(0,0,0,.72));
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    text-align: center;
+    padding: 26px 10px 10px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .28s, transform .28s;
+    pointer-events: none;
+}
+
+.team-card-click:hover .team-hint,
+.team-card-click:focus .team-hint {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (hover: none) {
+    .team-hint { opacity: 1; transform: none; }
+}
+
+/* ========== МОДАЛКА ЧЛЕНА КОМАНДЫ ========== */
+.member-modal-box {
+    background: #fff;
+    max-width: 880px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.member-modal-grid {
+    display: grid;
+    grid-template-columns: 380px 1fr;
+    min-height: 440px;
+}
+
+.member-modal-photo {
+    position: relative;
+    overflow: hidden;
+    background: #EFE9E0;
+}
+
+.member-modal-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    min-height: 440px;
+}
+
+.member-modal-info {
+    padding: 34px 34px 30px;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+    max-height: 80vh;
+}
+
+.member-modal-info .chef-label {
+    display: inline-block;
+    align-self: flex-start;
+    background: var(--color-primary, #D4A853);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+.member-modal-info h2 {
+    font-family: var(--font-heading, serif);
+    font-size: 2rem;
+    color: var(--color-text, #2D2D2D);
+    margin: 0 0 6px;
+    line-height: 1.2;
+}
+
+.member-role {
+    color: var(--color-primary, #D4A853);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 18px;
+}
+
+.member-bio p {
+    color: var(--color-text-light, #6E6E6E);
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin: 0 0 14px;
+}
+
+.member-facts {
+    display: flex;
+    gap: 28px;
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-border, #E8E0D6);
+    flex-wrap: wrap;
+}
+
+.member-fact strong {
+    display: block;
+    font-family: var(--font-heading, serif);
+    font-size: 1.75rem;
+    color: var(--color-primary, #D4A853);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.member-fact span {
+    font-size: 12px;
+    color: var(--color-text-light, #7A7A7A);
+}
+
+@media (max-width: 860px) {
+    .member-modal-grid {
+        grid-template-columns: 1fr;
+    }
+    .member-modal-photo img {
+        height: 260px;
+        min-height: 0;
+        object-position: center 15%;
+    }
+    .member-modal-info {
+        padding: 24px 22px;
+        max-height: none;
+    }
+    .member-modal-info h2 { font-size: 1.6rem; }
+    .member-facts { gap: 18px; }
+    .member-fact strong { font-size: 1.4rem; }
+}
+
+@media (max-width: 600px) {
+    .member-modal-box { border-radius: 14px; }
+    .member-modal-photo img { height: 210px; }
+}
+
+
+/* ========== МОДАЛКА КОМАНДЫ: биография и факты ========== */
+.team-modal-caption { max-height: 72vh; overflow-y: auto; }
+
+.tm-bio {
+    margin-top: 16px;
+}
+
+.tm-bio p {
+    color: #C9C9C9;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+}
+
+.tm-facts {
+    display: flex;
+    gap: 26px;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.14);
+    flex-wrap: wrap;
+}
+
+.tm-fact strong {
+    display: block;
+    font-family: var(--font-heading, serif);
+    font-size: 1.6rem;
+    color: var(--color-primary, #D4A853);
+    line-height: 1;
+    margin-bottom: 4px;
+}
+
+.tm-fact span {
+    font-size: 11.5px;
+    color: #9A9A9A;
+}
+
+/* Ширина модалки под биографию */
+.team-modal-inner {
+    max-width: 640px !important;
+}
+
+@media (max-width: 700px) {
+    .tm-bio p { font-size: 13.5px; }
+    .tm-facts { gap: 18px; }
+    .tm-fact strong { font-size: 1.35rem; }
+}
+
+
+/* ========== МОДАЛКА КОМАНДЫ: читаемость и высота ========== */
+.team-modal-inner {
+    max-width: 620px !important;
+    max-height: 88vh !important;
+    overflow: hidden !important;
+    display: flex;
+    flex-direction: column;
+    background: #fff !important;
+}
+
+.team-modal-inner > img {
+    max-height: 38vh !important;
+    object-fit: contain !important;
+    background: #EFE9E0;
+    flex-shrink: 0;
+}
+
+.team-modal-caption {
+    background: #fff !important;
+    color: #2D2D2D !important;
+    padding: 20px 26px 24px !important;
+    overflow-y: auto !important;
+    max-height: 50vh !important;
+    text-align: left !important;
+}
+
+.team-modal-caption h3 {
+    color: #2D2D2D !important;
+    font-family: var(--font-heading, serif);
+    font-size: 1.5rem !important;
+    margin: 0 0 4px !important;
+    text-align: left;
+}
+
+.team-modal-caption .role {
+    color: var(--color-primary, #D4A853) !important;
+    font-size: 14px !important;
+    font-weight: 600;
+    margin-bottom: 3px;
+    text-align: left;
+}
+
+.team-modal-caption .exp {
+    color: #7A7A7A !important;
+    font-size: 12.5px !important;
+    margin-bottom: 4px;
+    text-align: left;
+}
+
+.tm-bio { margin-top: 12px; }
+
+.tm-bio p {
+    color: #4A4A4A !important;
+    font-size: 13.5px !important;
+    line-height: 1.65 !important;
+    margin: 0 0 10px !important;
+    text-align: left;
+}
+
+.tm-facts {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #E8E0D6;
+    flex-wrap: wrap;
+    text-align: left;
+}
+
+.tm-fact strong {
+    display: block;
+    font-family: var(--font-heading, serif);
+    font-size: 1.4rem;
+    color: var(--color-primary, #D4A853);
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.tm-fact span {
+    font-size: 11px;
+    color: #8A8A8A;
+}
+
+
+/* Фото в модалке команды — на всю ширину */
+.team-modal-inner > img {
+    width: 100% !important;
+    height: 300px !important;
+    max-height: 300px !important;
+    object-fit: cover !important;
+    object-position: center 22% !important;
+}
+
+@media (max-width: 700px) {
+    .team-modal-inner > img {
+        height: 220px !important;
+        max-height: 220px !important;
+    }
+}

@@ -266,6 +266,8 @@ const App = (() => {
           <h3 id="tmName"></h3>
           <div class="role" id="tmRole"></div>
           <div class="exp" id="tmExp"></div>
+          <div class="tm-bio" id="tmBio"></div>
+          <div class="tm-facts" id="tmFacts"></div>
         </div>
       </div>`;
     document.body.appendChild(teamModalEl);
@@ -286,6 +288,22 @@ const App = (() => {
     el.querySelector('#tmName').textContent = member.name;
     el.querySelector('#tmRole').textContent = member.role;
     el.querySelector('#tmExp').textContent = member.experience || '';
+
+    const bioEl = el.querySelector('#tmBio');
+    const factsEl = el.querySelector('#tmFacts');
+    const bio = member.bio || [];
+    const facts = member.facts || [];
+
+    bioEl.innerHTML = bio.map(p => `<p>${escapeHtml(p)}</p>`).join('');
+    bioEl.style.display = bio.length ? '' : 'none';
+
+    factsEl.innerHTML = facts.map(f => `
+      <div class="tm-fact">
+        <strong>${escapeHtml(f.value)}</strong>
+        <span>${escapeHtml(f.label)}</span>
+      </div>`).join('');
+    factsEl.style.display = facts.length ? '' : 'none';
+
     el.classList.add('active');
     document.body.style.overflow = 'hidden';
   }
