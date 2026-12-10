@@ -3496,3 +3496,67 @@
     .filter-chips::-webkit-scrollbar { display: none; }
     .filter-chips .chip { flex-shrink: 0; }
 }
+
+
+/* ========== НОВОГОДНИЕ АКЦИИ ========== */
+.promo-new-year {
+    background: linear-gradient(160deg, #1B3A2E 0%, #0F2419 100%);
+    border: 1px solid rgba(212, 168, 83, .35);
+    position: relative;
+    overflow: hidden;
+}
+
+.promo-new-year::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,168,83,.18) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.promo-new-year::after {
+    content: '❄';
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    font-size: 42px;
+    color: rgba(255,255,255,.06);
+    pointer-events: none;
+}
+
+.promo-new-year h3 {
+    color: #F2F6F3 !important;
+    position: relative;
+}
+
+.promo-new-year p {
+    color: #A8BDB0 !important;
+    position: relative;
+}
+
+.promo-badge-ny {
+    background: linear-gradient(135deg, #C62828, #8E1B1B) !important;
+    color: #fff !important;
+    box-shadow: 0 3px 12px rgba(198,40,40,.35);
+    position: relative;
+}
+
+.promo-new-year .promo-meta {
+    color: #D4A853 !important;
+    border-top-color: rgba(212,168,83,.28) !important;
+    position: relative;
+}
+
+.promo-new-year:hover {
+    border-color: rgba(212,168,83,.7);
+    box-shadow: 0 16px 40px rgba(0,0,0,.35), 0 0 0 1px rgba(212,168,83,.2);
+}
+
+/* Снежинки на фоне страницы акций */
+.promotions-section {
+    position: relative;
+}
