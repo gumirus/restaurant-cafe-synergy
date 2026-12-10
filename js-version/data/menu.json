@@ -38,7 +38,11 @@
       "weight": "250 г",
       "description": "Романо, куриное филе, пармезан, гренки, соус цезарь",
       "image": "images/dishes/1-caesar.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
     },
     {
       "id": 2,
@@ -48,7 +52,11 @@
       "weight": "220 г",
       "description": "Томаты, огурцы, фета, оливки, красный лук, орегано",
       "image": "images/dishes/2-greek.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
     },
     {
       "id": 3,
@@ -194,7 +202,11 @@
       "weight": "300 г",
       "description": "Киноа, авокадо, черри, шпинат, заправка",
       "image": "images/dishes/11-bowl.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
     },
     {
       "id": 16,
@@ -204,7 +216,11 @@
       "weight": "200 г",
       "description": "Сезонные овощи, зелень, оливковое масло",
       "image": "images/dishes/14-salad.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "salads",
+        "sushi"
+      ]
     },
     {
       "id": 17,
