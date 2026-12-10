@@ -37,6 +37,12 @@
     els.chips.querySelectorAll('.chip').forEach(btn => {
       btn.addEventListener('click', () => {
         state.category = btn.dataset.id;
+        /* запоминаем выбор в адресе, чтобы пережить перезагрузку */
+        if (state.category === 'all') {
+          history.replaceState(null, '', location.pathname);
+        } else {
+          history.replaceState(null, '', '#' + state.category);
+        }
         els.chips.querySelectorAll('.chip').forEach(b => b.classList.toggle('active', b === btn));
         render();
       });
@@ -89,6 +95,13 @@
     const custom = App.storage.get('tk_menu', null);
     state.all = custom || data.dishes || [];
       state.categories = data.categories || [{ id: 'all', name: 'Все блюда' }];
+
+      /* восстанавливаем фильтр из адреса */
+      const hash = (location.hash || '').replace('#', '');
+      if (hash && state.categories.some(c => c.id === hash)) {
+        state.category = hash;
+      }
+
       renderChips();
       render();
     } catch (err) {
@@ -96,6 +109,19 @@
       els.grid.innerHTML = `<div class="no-results"><p>Не удалось загрузить меню.</p></div>`;
     }
   }
+
+  /* кнопки назад/вперёд в браузере */
+  window.addEventListener('hashchange', () => {
+    const hash = (location.hash || '').replace('#', '') || 'all';
+    if (state.categories.some(c => c.id === hash) && state.category !== hash) {
+      state.category = hash;
+      if (els.chips) {
+        els.chips.querySelectorAll('.chip').forEach(b =>
+          b.classList.toggle('active', b.dataset.id === hash));
+      }
+      render();
+    }
+  });
 
   document.addEventListener('DOMContentLoaded', init);
 })();
