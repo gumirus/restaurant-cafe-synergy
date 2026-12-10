@@ -220,10 +220,9 @@
   function renderMenu() {
     const dishes = menuDishes();
     const cats = {
-      appetizer: 'Закуски', soup: 'Супы', main: 'Основные',
-      dessert: 'Десерты', beverage: 'Напитки',
-      starters: 'Закуски', mains: 'Основные', desserts: 'Десерты',
-      drinks: 'Напитки', specials: 'Фирменные'
+      salads: 'Салаты', soups: 'Супы', main: 'Горячие блюда',
+      sushi: 'Холодные блюда', desserts: 'Десерты', drinks: 'Напитки',
+      appetizer: 'Закуски', soup: 'Супы', dessert: 'Десерты', beverage: 'Напитки'
     };
 
     return `
@@ -710,7 +709,7 @@
           <div class="admin-field">
             <label>Категория</label>
             <select id="dfCat">
-              ${[['appetizer','Закуски'],['soup','Супы'],['main','Основные'],['dessert','Десерты'],['beverage','Напитки']]
+              ${[['salads','Салаты'],['soups','Супы'],['main','Горячие блюда'],['sushi','Холодные блюда'],['desserts','Десерты'],['drinks','Напитки']]
                 .map(([v, t]) => `<option value="${v}" ${d && d.category === v ? 'selected' : ''}>${t}</option>`).join('')}
             </select>
           </div>

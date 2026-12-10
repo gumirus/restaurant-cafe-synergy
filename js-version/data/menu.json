@@ -5,23 +5,27 @@
       "name": "Все блюда"
     },
     {
-      "id": "appetizer",
-      "name": "Закуски"
+      "id": "salads",
+      "name": "Салаты"
     },
     {
-      "id": "soup",
+      "id": "soups",
       "name": "Супы"
     },
     {
       "id": "main",
-      "name": "Основные блюда"
+      "name": "Горячие блюда"
     },
     {
-      "id": "dessert",
+      "id": "sushi",
+      "name": "Холодные блюда"
+    },
+    {
+      "id": "desserts",
       "name": "Десерты"
     },
     {
-      "id": "beverage",
+      "id": "drinks",
       "name": "Напитки"
     }
   ],
@@ -29,7 +33,7 @@
     {
       "id": 1,
       "name": "Цезарь с курицей",
-      "category": "appetizer",
+      "category": "salads",
       "price": 590,
       "weight": "250 г",
       "description": "Романо, куриное филе, пармезан, гренки, соус цезарь",
@@ -39,7 +43,7 @@
     {
       "id": 2,
       "name": "Греческий салат",
-      "category": "appetizer",
+      "category": "salads",
       "price": 490,
       "weight": "220 г",
       "description": "Томаты, огурцы, фета, оливки, красный лук, орегано",
@@ -49,7 +53,7 @@
     {
       "id": 3,
       "name": "Холодец домашний",
-      "category": "appetizer",
+      "category": "sushi",
       "price": 450,
       "weight": "200 г",
       "description": "Говядина, говяжий бульон, хрен, горчица",
@@ -59,7 +63,7 @@
     {
       "id": 4,
       "name": "Том Ям с креветками",
-      "category": "soup",
+      "category": "soups",
       "price": 690,
       "weight": "350 г",
       "description": "Кокосовое молоко, креветки, грибы, лемонграсс, острый перец",
@@ -69,7 +73,7 @@
     {
       "id": 5,
       "name": "Борщ с говядиной",
-      "category": "soup",
+      "category": "soups",
       "price": 450,
       "weight": "350 г",
       "description": "Классический борщ, сметана, зелень, пампушка с чесноком",
@@ -79,7 +83,7 @@
     {
       "id": 6,
       "name": "Рамен с курицей",
-      "category": "soup",
+      "category": "soups",
       "price": 620,
       "weight": "400 г",
       "description": "Куриный бульон, лапша, яйцо пашот, нори, зелёный лук",
@@ -89,7 +93,7 @@
     {
       "id": 7,
       "name": "Окрошка на квасе",
-      "category": "soup",
+      "category": "soups",
       "price": 390,
       "weight": "350 г",
       "description": "Квас, картофель, огурец, редис, яйцо, зелень",
@@ -139,7 +143,7 @@
     {
       "id": 12,
       "name": "Суши-сет",
-      "category": "main",
+      "category": "sushi",
       "price": 1190,
       "weight": "8 шт",
       "description": "Филадельфия, Калифорния, ролл с лососем",
@@ -179,7 +183,7 @@
     {
       "id": 16,
       "name": "Овощной салат",
-      "category": "main",
+      "category": "salads",
       "price": 380,
       "weight": "200 г",
       "description": "Сезонные овощи, зелень, оливковое масло",
@@ -189,7 +193,7 @@
     {
       "id": 17,
       "name": "Тирамису",
-      "category": "dessert",
+      "category": "desserts",
       "price": 390,
       "weight": "150 г",
       "description": "Савоярди, маскарпоне, эспрессо, какао",
@@ -199,7 +203,7 @@
     {
       "id": 18,
       "name": "Чизкейк Нью-Йорк",
-      "category": "dessert",
+      "category": "desserts",
       "price": 420,
       "weight": "160 г",
       "description": "Сливочный сыр, песочная основа, ягодный соус",
@@ -209,7 +213,7 @@
     {
       "id": 19,
       "name": "Мороженое",
-      "category": "dessert",
+      "category": "desserts",
       "price": 290,
       "weight": "120 г",
       "description": "Три шарика на выбор, топпинг",
@@ -219,7 +223,7 @@
     {
       "id": 20,
       "name": "Домашний лимонад",
-      "category": "beverage",
+      "category": "drinks",
       "price": 290,
       "weight": "400 мл",
       "description": "Лимон, мята, имбирь, газированная вода",
@@ -229,7 +233,7 @@
     {
       "id": 21,
       "name": "Кофе",
-      "category": "beverage",
+      "category": "drinks",
       "price": 250,
       "weight": "200 мл",
       "description": "Эспрессо, американо, капучино на выбор",
@@ -239,7 +243,7 @@
     {
       "id": 22,
       "name": "Смузи",
-      "category": "beverage",
+      "category": "drinks",
       "price": 320,
       "weight": "350 мл",
       "description": "Фрукты, ягоды, йогурт",
