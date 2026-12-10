@@ -68,7 +68,11 @@
       "weight": "350 г",
       "description": "Кокосовое молоко, креветки, грибы, лемонграсс, острый перец",
       "image": "images/dishes/3-tom-yam.jpg",
-      "featured": true
+      "featured": true,
+      "categories": [
+        "soups",
+        "main"
+      ]
     },
     {
       "id": 5,
@@ -78,7 +82,11 @@
       "weight": "350 г",
       "description": "Классический борщ, сметана, зелень, пампушка с чесноком",
       "image": "images/dishes/4-borscht.jpg",
-      "featured": true
+      "featured": true,
+      "categories": [
+        "soups",
+        "main"
+      ]
     },
     {
       "id": 6,
@@ -88,7 +96,11 @@
       "weight": "400 г",
       "description": "Куриный бульон, лапша, яйцо пашот, нори, зелёный лук",
       "image": "images/dishes/13-ramen.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "soups",
+        "main"
+      ]
     },
     {
       "id": 7,
