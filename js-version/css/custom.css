@@ -3181,3 +3181,30 @@
         overflow: visible !important;
     }
 }
+
+
+/* ========== ЛОГОТИП: полный, без обрезки ========== */
+.header .logo {
+    flex-shrink: 0 !important;
+}
+
+.header .logo img,
+.logo img {
+    height: 46px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+}
+
+/* Мобильная шапка — компактнее, но без обрезки */
+@media (max-width: 900px) {
+    .logo img {
+        height: 38px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo img {
+        height: 32px !important;
+    }
+}
