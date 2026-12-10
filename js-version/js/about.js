@@ -6,7 +6,7 @@
 (() => {
 
   /* Команда с полными описаниями */
-  const TEAM = [
+  const TEAM_BASE = [
     {
       name: 'Антонио Бьянки',
       role: 'Шеф-повар',
@@ -72,6 +72,26 @@
       ]
     }
   ];
+
+  /* Если админ менял команду — берём данные из tk_team */
+  let TEAM = TEAM_BASE;
+  try {
+    const saved = JSON.parse(localStorage.getItem('tk_team') || 'null');
+    if (Array.isArray(saved) && saved.length) {
+      TEAM = saved.map((m, i) => {
+        const base = TEAM_BASE.find(b => b.name === m.name) || TEAM_BASE[i] || {};
+        return {
+          name: m.name || base.name,
+          role: m.role || base.role,
+          short: m.experience || base.short || '',
+          label: m.role || base.label || '',
+          photo: m.photo || base.photo,
+          bio: m.bio ? String(m.bio).split(/\n+/).filter(Boolean) : (base.bio || []),
+          facts: base.facts || []
+        };
+      });
+    }
+  } catch (e) { /* повреждённые данные — оставляем базовые */ }
 
   /* ---------- Карточка ---------- */
   function teamCard(m, i) {

@@ -3560,3 +3560,28 @@
 .promotions-section {
     position: relative;
 }
+
+
+/* ========== КНОПКИ ДЕЙСТВИЙ В ТАБЛИЦЕ ========== */
+.table-actions {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: nowrap;
+}
+
+.table-actions .admin-btn {
+    white-space: nowrap;
+}
+
+.admin-btn:not(.admin-btn-primary):not(.admin-btn-danger) {
+    background: rgba(255,255,255,.08);
+    color: inherit;
+    border: 1px solid rgba(255,255,255,.14);
+}
+
+.admin-btn:not(.admin-btn-primary):not(.admin-btn-danger):hover {
+    background: rgba(255,255,255,.16);
+    border-color: rgba(255,255,255,.26);
+}

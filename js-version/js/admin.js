@@ -382,7 +382,12 @@
                   <td><strong>${esc(m.name)}</strong></td>
                   <td>${esc(m.role)}</td>
                   <td>${esc(m.experience || '—')}</td>
-                  <td><button class="admin-btn admin-btn-sm admin-btn-danger" data-del-staff="${i}">Удалить</button></td>
+                  <td>
+                    <div class="table-actions">
+                      <button class="admin-btn admin-btn-sm" data-edit-staff="${i}">Изменить</button>
+                      <button class="admin-btn admin-btn-sm admin-btn-danger" data-del-staff="${i}">Удалить</button>
+                    </div>
+                  </td>
                 </tr>`).join('')}
             </tbody>
           </table>
@@ -602,7 +607,9 @@
     }
 
     if (name === 'staff') {
-      $('#addStaffBtn')?.addEventListener('click', staffForm);
+      $('#addStaffBtn')?.addEventListener('click', () => staffForm());
+      $$('[data-edit-staff]').forEach(b =>
+        b.addEventListener('click', () => staffForm(Number(b.dataset.editStaff))));
       $$('[data-del-staff]').forEach(b =>
         b.addEventListener('click', () => delStaff(Number(b.dataset.delStaff))));
     }
@@ -865,66 +872,82 @@
   }
 
   /* ---------- CRUD: сотрудники ---------- */
-  function staffForm() {
-    openModal('Добавить сотрудника', `
+  function staffForm(index) {
+    const isEdit = typeof index === 'number';
+    const list = teamList();
+    const cur = isEdit ? list[index] : null;
+
+    openModal(isEdit ? 'Изменить сотрудника' : 'Добавить сотрудника', `
       <form id="staffForm">
         <div class="admin-field">
           <label>Имя *</label>
-          <input type="text" id="sfName" placeholder="Имя Фамилия" required>
+          <input type="text" id="sfName" placeholder="Имя Фамилия" required value="${cur ? esc(cur.name) : ''}">
         </div>
         <div class="admin-field">
           <label>Должность</label>
-          <input type="text" id="sfRole" placeholder="Су-шеф">
+          <input type="text" id="sfRole" placeholder="Су-шеф" value="${cur ? esc(cur.role || '') : ''}">
         </div>
         <div class="admin-form-row">
           <div class="admin-field">
             <label>Опыт</label>
-            <input type="text" id="sfExp" placeholder="5 лет опыта">
+            <input type="text" id="sfExp" placeholder="5 лет опыта" value="${cur ? esc(cur.experience || '') : ''}">
           </div>
           <div class="admin-field">
             <label>Фото</label>
             <div class="photo-upload-block">
-              <div class="photo-preview" id="sfPreview"><span>нет фото</span></div>
+              <div class="photo-preview" id="sfPreview">${cur && cur.photo ? `<img src="${esc(cur.photo)}" alt="">` : '<span>нет фото</span>'}</div>
               <div class="photo-upload-actions">
                 <button type="button" class="admin-btn admin-btn-sm" id="sfPickPhoto">📁 Загрузить фото</button>
                 <div class="photo-hint">JPG или PNG. Обрежется в квадрат 500×500.</div>
               </div>
             </div>
-            <input type="hidden" id="sfPhoto" value="">
+            <input type="hidden" id="sfPhoto" value="${cur ? esc(cur.photo || '') : ''}">
           </div>
         </div>
+        ${isEdit ? `
+        <div class="admin-field">
+          <label>О сотруднике (для модалки на сайте)</label>
+          <textarea id="sfBio" rows="4" placeholder="Короткая биография, 2–3 предложения">${esc(cur.bio || '')}</textarea>
+        </div>` : ''}
         <div class="admin-form-actions">
           <button type="button" class="admin-btn" id="sfCancel">Отмена</button>
-          <button type="submit" class="admin-btn admin-btn-primary">Добавить</button>
+          <button type="submit" class="admin-btn admin-btn-primary">${isEdit ? 'Сохранить' : 'Добавить'}</button>
         </div>
       </form>`);
 
     $('#sfCancel').addEventListener('click', closeModal);
 
-    /* Загрузка фото сотрудника */
     $('#sfPickPhoto').addEventListener('click', () => {
       pickImage(500, dataUrl => {
         $('#sfPhoto').value = dataUrl;
         $('#sfPreview').innerHTML = `<img src="${dataUrl}" alt="">`;
       });
     });
+
     $('#staffForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = $('#sfName').value.trim();
       if (!name) { toast('Укажите имя', 'error'); return; }
 
-      const list = teamList().slice();
-      list.push({
+      const next = list.slice();
+      const data = {
         name,
         role: $('#sfRole').value.trim() || 'Сотрудник',
         experience: $('#sfExp').value.trim(),
         photo: $('#sfPhoto').value.trim() || 'images/placeholder.jpg'
-      });
+      };
+      if (isEdit) {
+        const bioEl = $('#sfBio');
+        if (bioEl) data.bio = bioEl.value.trim();
+        next[index] = Object.assign({}, cur, data);
+      } else {
+        next.push(data);
+      }
 
-      set(K.team, list);
+      set(K.team, next);
       closeModal();
       renderSection('staff');
-      toast('Сотрудник добавлен', 'success');
+      toast(isEdit ? 'Сотрудник обновлён' : 'Сотрудник добавлен', 'success');
     });
   }
 

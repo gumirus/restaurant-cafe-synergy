@@ -46,7 +46,7 @@ const App = (() => {
 
   async  function loadJson(path) {
     /* version-параметр отбивает кэш браузера при обновлении данных */
-    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211k';
+    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211m';
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('Не удалось загрузить ' + path);
     return r.json();
