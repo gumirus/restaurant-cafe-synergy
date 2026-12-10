@@ -3245,3 +3245,96 @@
         transform: translateY(0) !important;
     }
 }
+
+
+/* ========== ЛАЙТБОКС: фото на весь экран ========== */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 50000;
+    background: rgba(0, 0, 0, .94);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .28s ease, visibility .28s;
+    cursor: zoom-out;
+    padding: 24px;
+    backdrop-filter: blur(6px);
+}
+
+.lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.lightbox img {
+    max-width: 96vw;
+    max-height: 92vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .8);
+    transform: scale(.94);
+    transition: transform .3s cubic-bezier(.2, .9, .3, 1.15);
+    user-select: none;
+}
+
+.lightbox.active img {
+    transform: scale(1);
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .12);
+    border: 1px solid rgba(255, 255, 255, .25);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    z-index: 50001;
+    transition: background .2s, transform .2s;
+}
+
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, .24);
+    transform: scale(1.08);
+}
+
+.lightbox-caption {
+    position: fixed;
+    bottom: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, .82);
+    font-size: 14px;
+    pointer-events: none;
+    padding: 0 20px;
+}
+
+.lightbox-hint {
+    position: fixed;
+    top: 22px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: rgba(255, 255, 255, .45);
+    font-size: 12px;
+    pointer-events: none;
+}
+
+@media (max-width: 600px) {
+    .lightbox { padding: 12px; }
+    .lightbox img { max-width: 98vw; max-height: 88vh; border-radius: 6px; }
+    .lightbox-close { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 22px; }
+}

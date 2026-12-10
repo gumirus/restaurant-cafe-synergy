@@ -171,6 +171,55 @@ const App = (() => {
   /* ---------- Модалка блюда ---------- */
   let dishModalEl = null;
 
+  /* ---------- Полноэкранный просмотр фото ---------- */
+  let lightboxEl = null;
+
+  function ensureLightbox() {
+    if (lightboxEl) return lightboxEl;
+
+    lightboxEl = document.createElement('div');
+    lightboxEl.className = 'lightbox';
+    lightboxEl.id = 'lightbox';
+    lightboxEl.innerHTML = `
+      <button class="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
+      <div class="lightbox-hint">Нажмите в любом месте, чтобы закрыть</div>
+      <img src="" alt="" id="lightboxImg">
+      <div class="lightbox-caption" id="lightboxCaption"></div>`;
+
+    document.body.appendChild(lightboxEl);
+
+    lightboxEl.addEventListener('click', closeLightbox);
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && lightboxEl.classList.contains('active')) {
+        e.stopPropagation();
+        closeLightbox();
+      }
+    });
+
+    return lightboxEl;
+  }
+
+  function openLightbox(src, caption) {
+    const el = ensureLightbox();
+    el.querySelector('#lightboxImg').src = src;
+    el.querySelector('#lightboxImg').alt = caption || '';
+    el.querySelector('#lightboxCaption').textContent = caption || '';
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    if (!lightboxEl) return;
+    lightboxEl.classList.remove('active');
+    /* если модалка блюда ещё открыта — вернуть блокировку скролла */
+    if (dishModalEl && dishModalEl.classList.contains('active')) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+  }
+
   function ensureDishModal() {
     if (dishModalEl) return dishModalEl;
 
@@ -206,9 +255,13 @@ const App = (() => {
     });
     dishModalEl.querySelector('.dish-modal-close').addEventListener('click', closeDishModal);
 
-    /* Клик по фото — увеличение */
+    /* Клик по фото — полноэкранный просмотр */
     const imgBox = dishModalEl.querySelector('#dmImageBox');
-    imgBox.addEventListener('click', () => imgBox.classList.toggle('zoomed'));
+    imgBox.addEventListener('click', e => {
+      e.stopPropagation();
+      const img = imgBox.querySelector('img');
+      if (img && img.src) openLightbox(img.src, img.alt);
+    });
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && dishModalEl.classList.contains('active')) closeDishModal();
@@ -365,5 +418,5 @@ const App = (() => {
 
   document.addEventListener('DOMContentLoaded', init);
 
-  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn, openDishModal, closeDishModal, bindDishCards, openTeamModal, closeTeamModal, bindTeamCards };
+  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn, openLightbox, closeLightbox, openDishModal, closeDishModal, bindDishCards, openTeamModal, closeTeamModal, bindTeamCards };
 })();
