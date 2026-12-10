@@ -65,7 +65,7 @@
   function render() {
     const form = readForm();
     const r = calc(form);
-    const valid = form.guests >= 5;
+    const valid = form.guests >= 7;
 
     $('bnPerPerson').textContent = valid ? fmt(r.perPerson) : '—';
     $('bnGuestCount').textContent = valid ? form.guests + ' чел.' : '—';
@@ -95,8 +95,8 @@
   function validate() {
     const form = readForm();
 
-    if (!form.guests || form.guests < 5) {
-      return { ok: false, msg: 'Укажите количество гостей — от 5 человек' };
+    if (!form.guests || form.guests < 7) {
+      return { ok: false, msg: 'Укажите количество гостей — от 7 человек' };
     }
     if (form.guests > 100) {
       return { ok: false, msg: 'Больше 100 гостей — позвоните нам напрямую' };
