@@ -338,7 +338,8 @@
           <table class="admin-table">
             <thead><tr>
               <th>Клиент</th><th>Телефон</th><th>Дата</th>
-              <th>Время</th><th class="num">Гостей</th><th>Зона</th><th>Статус</th><th></th>
+              <th>Время</th><th class="num">Гостей</th><th>Зона</th>
+              <th class="num">Сумма</th><th>Статус</th><th></th>
             </tr></thead>
             <tbody>
               ${list.map(b => {
@@ -350,7 +351,8 @@
                   <td>${dateFmt(b.date)}</td>
                   <td class="mono">${esc(b.time || '—')}</td>
                   <td class="num">${b.guests || '—'}</td>
-                  <td>${esc(zones[b.zone] || b.zone || '—')}</td>
+                  <td>${b.type === 'banquet' ? 'Банкет' : esc(zones[b.zone] || b.zone || '—')}</td>
+                  <td class="num">${b.total ? b.total.toLocaleString('ru-RU') + ' ₽' : '—'}</td>
                   <td><span class="status-pill ${st === 'Отменена' ? 'st-cancel' : st === 'Выполнена' ? 'st-done' : st === 'Подтверждена' ? 'st-work' : 'st-new'}">${esc(st)}</span></td>
                   <td>
                     <div class="table-actions">

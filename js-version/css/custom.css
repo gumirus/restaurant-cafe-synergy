@@ -3651,3 +3651,264 @@
     opacity: .45;
     cursor: not-allowed;
 }
+
+
+/* ========== КАЛЬКУЛЯТОР БАНКЕТА ========== */
+.banquet-section {
+    padding: 120px 0 80px;
+    background: var(--bg, #F9F7F3);
+}
+
+.banquet-title {
+    font-size: clamp(28px, 4vw, 44px);
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.banquet-sub {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 40px;
+    color: #6B6B6B;
+    line-height: 1.6;
+}
+
+.banquet-wrap {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+/* ---- форма ---- */
+.banquet-form {
+    background: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 4px 24px rgba(0,0,0,.06);
+}
+
+.banquet-field {
+    margin-bottom: 22px;
+}
+
+.banquet-field label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+    color: #8A8A8A;
+    margin-bottom: 8px;
+}
+
+.banquet-field input[type="number"],
+.banquet-field input[type="text"],
+.banquet-field input[type="tel"],
+.banquet-field input[type="date"],
+.banquet-field select {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #E0DDD6;
+    border-radius: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    background: #fff;
+    color: #2B2B2B;
+    transition: border-color .2s;
+}
+
+.banquet-field input:focus,
+.banquet-field select:focus {
+    outline: none;
+    border-color: #C9A961;
+}
+
+.banquet-hint {
+    font-size: 12px;
+    color: #9A9A9A;
+    margin-top: 6px;
+}
+
+/* ---- формат ---- */
+.banquet-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.bn-opt {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 12px;
+    border: 2px solid #E0DDD6;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all .2s;
+}
+
+.bn-opt input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.bn-opt-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #2B2B2B;
+}
+
+.bn-opt-price {
+    font-size: 12px;
+    color: #8A8A8A;
+}
+
+.bn-opt:has(input:checked) {
+    border-color: #C9A961;
+    background: rgba(201,169,97,.06);
+}
+
+.bn-opt:has(input:checked) .bn-opt-price {
+    color: #A88C3F;
+}
+
+/* ---- доп. услуги ---- */
+.banquet-extras {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.bn-extra {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 13px;
+    border: 1px solid #E0DDD6;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all .2s;
+}
+
+.bn-extra input {
+    width: 17px;
+    height: 17px;
+    accent-color: #C9A961;
+    cursor: pointer;
+}
+
+.bn-extra span { flex: 1; }
+
+.bn-extra em {
+    font-style: normal;
+    font-size: 13px;
+    color: #8A8A8A;
+}
+
+.bn-extra:has(input:checked) {
+    border-color: #C9A961;
+    background: rgba(201,169,97,.06);
+}
+
+/* ---- итог ---- */
+.banquet-total {
+    background: #16213E;
+    color: #fff;
+    border-radius: 16px;
+    padding: 28px;
+    position: sticky;
+    top: 100px;
+}
+
+.banquet-total h2 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.bn-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    padding: 7px 0;
+    color: #B8BCC8;
+}
+
+.bn-row span:last-child {
+    color: #fff;
+    font-weight: 500;
+    text-align: right;
+}
+
+.bn-divider {
+    height: 1px;
+    background: rgba(255,255,255,.14);
+    margin: 16px 0;
+}
+
+.bn-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+}
+
+.bn-total-row span {
+    font-size: 15px;
+    color: #B8BCC8;
+}
+
+.bn-total-row strong {
+    font-size: 30px;
+    color: #C9A961;
+    font-weight: 700;
+    letter-spacing: -.5px;
+}
+
+.bn-per-person {
+    text-align: right;
+    font-size: 13px;
+    color: #8A8F9E;
+    margin-top: 4px;
+    min-height: 18px;
+}
+
+.bn-submit {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    font-size: 15px;
+}
+
+.bn-note {
+    margin-top: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    min-height: 18px;
+}
+
+.bn-note-error { color: #FF8A80; }
+.bn-note-ok { color: #8BE28B; }
+
+/* ---- мобильный ---- */
+@media (max-width: 900px) {
+    .banquet-wrap {
+        grid-template-columns: 1fr;
+    }
+    .banquet-total {
+        position: static;
+    }
+}
+
+@media (max-width: 560px) {
+    .banquet-section { padding: 100px 0 60px; }
+    .banquet-form, .banquet-total { padding: 20px; }
+    .banquet-options { grid-template-columns: 1fr; }
+    .banquet-extras { grid-template-columns: 1fr; }
+    .bn-total-row strong { font-size: 26px; }
+}
