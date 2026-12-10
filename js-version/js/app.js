@@ -46,7 +46,7 @@ const App = (() => {
 
   async  function loadJson(path) {
     /* version-параметр отбивает кэш браузера при обновлении данных */
-    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211i';
+    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211j';
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('Не удалось загрузить ' + path);
     return r.json();
@@ -415,6 +415,13 @@ const App = (() => {
     }
   }
 
+
+  /* Текущий год в подписи — обновляется сам */
+  function initCopyYear() {
+    const el = document.getElementById('copyYear');
+    if (el) el.textContent = new Date().getFullYear();
+  }
+
   function init() {
     highlightNav();
     initAnchorNav();
@@ -422,6 +429,7 @@ const App = (() => {
     initFadeIn();
     initCounters();
     initHeaderUser();
+    initCopyYear();
   }
 
   document.addEventListener('DOMContentLoaded', init);
