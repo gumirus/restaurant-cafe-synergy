@@ -148,6 +148,7 @@
         name: name.value.trim(),
         login: email.value.trim(),
         password: hash(pass.value),
+        role: 'user',
         created: new Date().toISOString()
       });
       saveUsers(list);
@@ -159,5 +160,39 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded', initLogin);
+
+  /* ---------- Демо-вход администратором ---------- */
+  function initDemoAdmin() {
+    const link = document.getElementById('demoAdmin');
+    if (!link) return;
+
+    link.addEventListener('click', e => {
+      e.preventDefault();
+
+      const users = App.storage.get('tk_users', []);
+      let admin = users.find(u => u.role === 'admin');
+
+      if (!admin) {
+        admin = {
+          name: 'Антонио Бьянки',
+          login: 'admin@beanscene.ru',
+          password: hash('admin123'),
+          role: 'admin',
+          phone: '+7 (999) 123-45-67',
+          bio: 'Шеф-повар ресторана «Точка Кипения». 15 лет опыта в ресторанах Мишлен.',
+          created: new Date().toISOString()
+        };
+        users.push(admin);
+        App.storage.set('tk_users', users);
+      }
+
+      App.storage.set('tk_session', { name: admin.name, login: admin.login });
+      location.href = 'admin.html';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    initLogin();
+    initDemoAdmin();
+  });
 })();

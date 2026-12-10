@@ -77,7 +77,9 @@
 
     try {
       const data = await App.loadJson('data/menu.json');
-      state.all = data.dishes || [];
+      /* Если админ правил меню — берём его версию */
+    const custom = App.storage.get('tk_menu', null);
+    state.all = custom || data.dishes || [];
       state.categories = data.categories || [{ id: 'all', name: 'Все блюда' }];
       renderChips();
       render();
