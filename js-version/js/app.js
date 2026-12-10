@@ -46,7 +46,7 @@ const App = (() => {
 
   async  function loadJson(path) {
     /* version-параметр отбивает кэш браузера при обновлении данных */
-    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211b';
+    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211f';
     const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('Не удалось загрузить ' + path);
     return r.json();
@@ -244,6 +244,7 @@ const App = (() => {
             <div class="dish-modal-meta">
               <span class="dish-modal-weight" id="dmWeight"></span>
               <span class="dish-modal-price" id="dmPrice"></span>
+              <span class="age-badge age-badge-inline" id="dmAge" style="display:none">21+</span>
             </div>
             <div class="dish-modal-desc" id="dmDesc"></div>
             <div class="dish-modal-ingredients">
@@ -281,6 +282,8 @@ const App = (() => {
     el.querySelector('#dmImage').alt = dish.name;
     el.querySelector('#dmName').textContent = dish.name;
     el.querySelector('#dmWeight').textContent = dish.weight || '';
+    const ageEl = el.querySelector('#dmAge');
+    if (ageEl) ageEl.style.display = dish.alcohol ? '' : 'none';
     el.querySelector('#dmPrice').textContent = formatPrice(dish.price);
     el.querySelector('#dmDesc').textContent = dish.description || 'Описание отсутствует';
     el.querySelector('#dmIngredients').textContent = dish.ingredients || 'Состав уточняйте у официанта';

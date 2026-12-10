@@ -281,6 +281,66 @@
       "description": "Фрукты, ягоды, йогурт",
       "image": "images/dishes/19-smoothie.jpg",
       "featured": false
+    },
+    {
+      "id": 101,
+      "name": "Кьянти Классико",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 3200,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-3.jpg",
+      "description": "Красное сухое, Тоскана. Нотки вишни, кожи и специй",
+      "ingredients": "Санджовезе 100%, 13.5%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 102,
+      "name": "Монтепульчано д'Абруццо",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2600,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-1.jpg",
+      "description": "Красное сухое, Абруццо. Плотное, с мягкими танинами",
+      "ingredients": "Монтепульчано 100%, 13%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 103,
+      "name": "Пино Гриджио",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2400,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-2.jpg",
+      "description": "Белое сухое, Венето. Свежее, с цитрусовыми нотами",
+      "ingredients": "Пино Гриджио 100%, 12.5%",
+      "alcohol": true,
+      "ageLimit": 21
+    },
+    {
+      "id": 104,
+      "name": "Просекко Брют",
+      "category": "drinks",
+      "categories": [
+        "drinks"
+      ],
+      "price": 2900,
+      "weight": "0.75 л",
+      "image": "images/dishes/wine-4.jpg",
+      "description": "Игристое, Венето. Сухое, с тонкой игрой пузырьков",
+      "ingredients": "Глера 100%, 11.5%",
+      "alcohol": true,
+      "ageLimit": 21
     }
   ],
   "team": [

@@ -11,7 +11,10 @@
   function dishCard(d) {
     return `
       <article class="dish-card fade-in" data-id="${d.id}">
-        <img class="dish-card-image" src="${App.escapeHtml(d.image)}" alt="${App.escapeHtml(d.name)}" loading="lazy">
+        <div class="dish-card-img-wrap">
+          <img class="dish-card-image" src="${App.escapeHtml(d.image)}" alt="${App.escapeHtml(d.name)}" loading="lazy">
+          ${d.alcohol ? '<span class="age-badge">21+</span>' : ''}
+        </div>
         <div class="dish-card-body">
           <h3>${App.escapeHtml(d.name)}</h3>
           <p>${App.escapeHtml(d.description)}</p>
