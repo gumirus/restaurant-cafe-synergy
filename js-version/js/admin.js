@@ -549,8 +549,8 @@
                 <span>Показывать меня на сайте как сотрудника</span>
               </label>
               <div class="photo-hint" style="margin:6px 0 10px">
-                Выключено — гость вас не видит. Включено — ваша карточка
-                появится на главной и в разделе «О нас».
+                Если галочка снята — гости вас не увидят.
+                Если стоит — ваша карточка появится на главной странице сайта.
               </div>
               <select id="apStaffId" ${u.staffId ? '' : 'disabled'}>
                 <option value="">— выберите карточку —</option>
@@ -928,8 +928,9 @@
         </div>
         <div class="admin-form-row">
           <div class="admin-field">
-            <label>Опыт</label>
-            <input type="text" id="sfExp" placeholder="5 лет опыта" value="${cur ? esc(cur.experience || '') : ''}">
+            <label>Коротко о сотруднике</label>
+            <input type="text" id="sfExp" placeholder="Например: 5 лет опыта" value="${cur ? esc(cur.experience || '') : ''}">
+            <div class="photo-hint" style="margin-top:6px">Одна строка под именем на сайте.</div>
           </div>
           <div class="admin-field">
             <label>Фото</label>
@@ -945,8 +946,11 @@
         </div>
         ${isEdit ? `
         <div class="admin-field">
-          <label>О сотруднике (для модалки на сайте)</label>
-          <textarea id="sfBio" rows="4" placeholder="Короткая биография, 2–3 предложения">${esc(cur.bio || '')}</textarea>
+          <label>О сотруднике</label>
+          <textarea id="sfBio" rows="5" placeholder="Чем занимался, где учился, за что отвечает здесь">${esc(cur.bio || '')}</textarea>
+          <div class="photo-hint" style="margin-top:6px">
+            Этот текст гость прочитает, когда нажмёт на фото сотрудника на сайте.
+          </div>
         </div>` : ''}
         <div class="admin-form-actions">
           <button type="button" class="admin-btn" id="sfCancel">Отмена</button>
