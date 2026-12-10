@@ -3208,3 +3208,40 @@
         height: 32px !important;
     }
 }
+
+
+/* ========== ТОСТ: полностью уходит ========== */
+.toast {
+    transform: translateX(-50%) translateY(calc(100% + 40px)) !important;
+    opacity: 0;
+    visibility: hidden;
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.2),
+                opacity .25s ease,
+                visibility 0s linear .35s !important;
+    pointer-events: none;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0) !important;
+    opacity: 1;
+    visibility: visible;
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.2),
+                opacity .2s ease,
+                visibility 0s !important;
+}
+
+/* На мобильном — тост по ширине экрана */
+@media (max-width: 600px) {
+    .toast {
+        left: 16px !important;
+        right: 16px !important;
+        transform: translateY(calc(100% + 40px)) !important;
+        max-width: none !important;
+        text-align: center;
+        font-size: 14px;
+        padding: 13px 18px;
+    }
+    .toast.show {
+        transform: translateY(0) !important;
+    }
+}
