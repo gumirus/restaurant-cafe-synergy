@@ -54,6 +54,13 @@
     } catch (e) { /* битые данные — базовый список */ }
 
     grid.innerHTML = list.map(card).join('');
+
+    /* проявляем карточки — иначе fade-in оставляет их невидимыми */
+    if (typeof App !== 'undefined' && App.refreshFadeIn) {
+      App.refreshFadeIn();
+    } else {
+      grid.querySelectorAll('.fade-in').forEach(el => el.classList.add('visible'));
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
