@@ -42,7 +42,12 @@
 
   function filtered() {
     let items = state.all;
-    if (state.category !== 'all') items = items.filter(i => i.category === state.category);
+    if (state.category !== 'all') {
+      items = items.filter(i => {
+        const cats = i.categories || [i.category];
+        return cats.includes(state.category);
+      });
+    }
     if (state.query) {
       const q = state.query.toLowerCase().trim();
       items = items.filter(i =>

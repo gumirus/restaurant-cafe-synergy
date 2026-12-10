@@ -17,16 +17,16 @@
       "name": "Горячие блюда"
     },
     {
-      "id": "sushi",
-      "name": "Холодные блюда"
-    },
-    {
       "id": "desserts",
       "name": "Десерты"
     },
     {
       "id": "drinks",
       "name": "Напитки"
+    },
+    {
+      "id": "sushi",
+      "name": "Холодные блюда"
     }
   ],
   "dishes": [
@@ -98,7 +98,11 @@
       "weight": "350 г",
       "description": "Квас, картофель, огурец, редис, яйцо, зелень",
       "image": "images/dishes/22-okroshka.jpg",
-      "featured": false
+      "featured": false,
+      "categories": [
+        "soups",
+        "sushi"
+      ]
     },
     {
       "id": 8,
@@ -173,7 +177,7 @@
     {
       "id": 15,
       "name": "Боул с киноа",
-      "category": "main",
+      "category": "salads",
       "price": 520,
       "weight": "300 г",
       "description": "Киноа, авокадо, черри, шпинат, заправка",

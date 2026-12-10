@@ -709,7 +709,7 @@
           <div class="admin-field">
             <label>Категория</label>
             <select id="dfCat">
-              ${[['salads','Салаты'],['soups','Супы'],['main','Горячие блюда'],['sushi','Холодные блюда'],['desserts','Десерты'],['drinks','Напитки']]
+              ${[['salads','Салаты'],['soups','Супы'],['main','Горячие блюда'],['desserts','Десерты'],['drinks','Напитки'],['sushi','Холодные блюда']]
                 .map(([v, t]) => `<option value="${v}" ${d && d.category === v ? 'selected' : ''}>${t}</option>`).join('')}
             </select>
           </div>
