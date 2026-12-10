@@ -1059,8 +1059,14 @@
     $('#adminName').textContent = name;
 
     const av = $('#adminAvatar');
-    if (u.avatar) {
-      av.innerHTML = `<img src="${esc(u.avatar)}" alt="">`;
+    /* фото: из профиля, иначе — из карточки сотрудника с таким же именем */
+    let photo = u.avatar || '';
+    if (!photo) {
+      const mate = teamList().find(m => (m.name || '').trim().toLowerCase() === name.trim().toLowerCase());
+      if (mate && mate.photo) photo = mate.photo;
+    }
+    if (photo) {
+      av.innerHTML = `<img src="${esc(photo)}" alt="">`;
     } else {
       av.textContent = name.trim()[0]?.toUpperCase() || 'A';
     }
@@ -1101,6 +1107,9 @@
       STATE.dishes = [];
       STATE.team = [];
     }
+
+    /* команда подгрузилась — перерисовываем аватар в сайдбаре */
+    updateSidebarUser();
 
     /* Навигация */
     $$('.admin-nav-item').forEach(btn => {
