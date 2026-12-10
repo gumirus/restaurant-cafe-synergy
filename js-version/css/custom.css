@@ -1129,3 +1129,85 @@
     max-width: 520px;
     white-space: pre-wrap;
 }
+
+
+/* ========== РЕДАКТИРОВАНИЕ ПРОФИЛЯ: фото в форме ========== */
+.edit-photo-block {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--color-border, #E8E0D6);
+}
+
+.edit-avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary, #D4A853), #b8893a);
+    color: #fff;
+    font-family: var(--font-heading, serif);
+    font-size: 40px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.edit-avatar.has-photo {
+    background: none;
+}
+
+.edit-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.edit-photo-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.btn-upload {
+    display: inline-block;
+    background: var(--color-primary, #D4A853);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s;
+    text-align: center;
+    align-self: flex-start;
+}
+
+.btn-upload:hover {
+    background: var(--color-primary-hover, #c49a3f);
+}
+
+.btn-remove-photo {
+    background: transparent;
+    border: none;
+    color: #C62828;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+    font-family: inherit;
+    text-decoration: underline;
+    align-self: flex-start;
+}
+
+.btn-remove-photo:hover { color: #A01F1F; }
+
+@media (max-width: 600px) {
+    .edit-photo-block { flex-direction: column; align-items: flex-start; gap: 14px; }
+    .edit-avatar { width: 80px; height: 80px; font-size: 32px; }
+}

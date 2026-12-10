@@ -57,13 +57,7 @@
     <div class="container profile-wrap" id="profileView" style="display:none">
 
         <div class="profile-head">
-            <div class="profile-avatar-wrap">
-                <div class="profile-avatar" id="avatar">?</div>
-                <label class="avatar-upload" for="avatarInput" title="Изменить фото">
-                    📷
-                    <input type="file" id="avatarInput" accept="image/*" hidden>
-                </label>
-            </div>
+            <div class="profile-avatar" id="avatar">?</div>
             <div>
                 <h1 class="profile-name" id="userName">Гость</h1>
                 <p class="profile-email" id="userEmail"></p>
@@ -75,7 +69,7 @@
         <div class="profile-tabs">
             <button class="profile-tab active" data-tab="bookings">📅 Мои бронирования</button>
             <button class="profile-tab" data-tab="reviews">💬 Мои отзывы</button>
-            <button class="profile-tab" data-tab="settings">⚙️ Настройки</button>
+            <button class="profile-tab" data-tab="settings">✏️ Мой профиль</button>
         </div>
 
         <!-- Бронирования -->
@@ -92,6 +86,20 @@
         <section class="profile-panel" id="panel-settings">
             <form class="settings-form" id="settingsForm">
                 <h3 class="settings-title">Мой профиль</h3>
+
+                <div class="edit-photo-block">
+                    <div class="edit-avatar" id="editAvatar">?</div>
+                    <div class="edit-photo-text">
+                        <label class="btn-upload" for="avatarInput">
+                            📷 Загрузить фото
+                            <input type="file" id="avatarInput" accept="image/*" hidden>
+                        </label>
+                        <p class="hint">JPG или PNG, до 3 МБ. Фото обрежется в квадрат.</p>
+                        <button type="button" class="btn-remove-photo" id="removePhoto" style="display:none">
+                            Удалить фото
+                        </button>
+                    </div>
+                </div>
 
                 <div class="field">
                     <label for="setName">Имя *</label>

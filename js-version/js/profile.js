@@ -60,20 +60,50 @@
       bioEl.style.display = user?.bio ? '' : 'none';
     }
 
+    const initial = name.trim()[0]?.toUpperCase() || '?';
+    const photoHtml = user?.avatar
+      ? `<img src="${user.avatar}" alt="${App.escapeHtml(name)}">`
+      : initial;
+
+    /* Аватар в шапке */
     const avatar = document.getElementById('avatar');
-    if (user?.avatar) {
-      avatar.innerHTML = `<img src="${user.avatar}" alt="${App.escapeHtml(name)}">`;
-      avatar.classList.add('has-photo');
-    } else {
-      avatar.textContent = name.trim()[0]?.toUpperCase() || '?';
-      avatar.classList.remove('has-photo');
+    if (avatar) {
+      avatar.innerHTML = photoHtml;
+      avatar.classList.toggle('has-photo', !!user?.avatar);
     }
+
+    /* Аватар в форме редактирования */
+    const editAvatar = document.getElementById('editAvatar');
+    if (editAvatar) {
+      editAvatar.innerHTML = photoHtml;
+      editAvatar.classList.toggle('has-photo', !!user?.avatar);
+    }
+
+    /* Кнопка «Удалить фото» */
+    const removeBtn = document.getElementById('removePhoto');
+    if (removeBtn) removeBtn.style.display = user?.avatar ? '' : 'none';
   }
 
   /* ---------- Загрузка фото профиля ---------- */
   function bindAvatarUpload() {
     const input = document.getElementById('avatarInput');
     if (!input) return;
+
+    /* Удалить фото */
+    const removeBtn = document.getElementById('removePhoto');
+    if (removeBtn) {
+      removeBtn.addEventListener('click', () => {
+        if (!confirm('Удалить фото профиля?')) return;
+        const users = App.storage.get(USERS_KEY, []);
+        const idx = users.findIndex(u =>
+          u.login.toLowerCase() === (session.login || '').toLowerCase());
+        if (idx === -1) return;
+        delete users[idx].avatar;
+        App.storage.set(USERS_KEY, users);
+        fillUser();
+        App.toast('Фото удалено');
+      });
+    }
 
     input.addEventListener('change', e => {
       const file = e.target.files?.[0];
