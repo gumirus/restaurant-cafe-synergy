@@ -173,9 +173,51 @@
     }
   }
 
+  /* ---------- Подстановка из профиля ---------- */
+  function fillFromProfile() {
+    let session = null;
+    try {
+      session = JSON.parse(localStorage.getItem('tk_session') || 'null');
+    } catch (e) { return; }
+    if (!session || !session.login) return;
+
+    let users = [];
+    try {
+      users = JSON.parse(localStorage.getItem('tk_users') || '[]');
+    } catch (e) { return; }
+
+    const me = users.find(u => u.login === session.login);
+    if (!me) return;
+
+    const nameEl = $('bnName');
+    const phoneEl = $('bnPhone');
+
+    if (nameEl && me.name) {
+      nameEl.value = me.name;
+      nameEl.readOnly = true;
+      nameEl.classList.add('bn-locked');
+      const hint = document.createElement('div');
+      hint.className = 'banquet-hint';
+      hint.textContent = 'Имя из профиля — менять не нужно.';
+      nameEl.parentNode.appendChild(hint);
+    }
+
+    if (phoneEl && me.phone) {
+      phoneEl.value = me.phone;
+      phoneEl.readOnly = true;
+      phoneEl.classList.add('bn-locked');
+      const hint = document.createElement('div');
+      hint.className = 'banquet-hint';
+      hint.textContent = 'Телефон из профиля. В рабочей версии здесь проверка кодом из СМС.';
+      phoneEl.parentNode.appendChild(hint);
+    }
+  }
+
   /* ---------- Запуск ---------- */
   function init() {
     if (!$('bnGuests')) return;
+
+    fillFromProfile();
 
     /* дата — не раньше сегодня */
     const dateEl = $('bnDate');

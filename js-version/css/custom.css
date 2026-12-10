@@ -3912,3 +3912,12 @@
     .banquet-extras { grid-template-columns: 1fr; }
     .bn-total-row strong { font-size: 26px; }
 }
+
+
+/* заблокированные поля — из профиля */
+.banquet-field input.bn-locked {
+    background: #F5F3EE;
+    color: #6B6B6B;
+    cursor: not-allowed;
+    border-color: #E0DDD6;
+}
