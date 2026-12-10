@@ -1,40 +1,276 @@
 {
   "categories": [
-    { "id": "all", "name": "Все блюда" },
-    { "id": "appetizer", "name": "Закуски" },
-    { "id": "soup", "name": "Супы" },
-    { "id": "main", "name": "Основные блюда" },
-    { "id": "dessert", "name": "Десерты" },
-    { "id": "beverage", "name": "Напитки" }
+    {
+      "id": "all",
+      "name": "Все блюда"
+    },
+    {
+      "id": "appetizer",
+      "name": "Закуски"
+    },
+    {
+      "id": "soup",
+      "name": "Супы"
+    },
+    {
+      "id": "main",
+      "name": "Основные блюда"
+    },
+    {
+      "id": "dessert",
+      "name": "Десерты"
+    },
+    {
+      "id": "beverage",
+      "name": "Напитки"
+    }
   ],
   "dishes": [
-    { "id": 1, "name": "Цезарь с курицей", "category": "appetizer", "price": 590, "weight": "250 г", "description": "Романо, куриное филе, пармезан, гренки, соус цезарь", "image": "images/dishes/1-caesar.jpg", "featured": false },
-    { "id": 2, "name": "Греческий салат", "category": "appetizer", "price": 490, "weight": "220 г", "description": "Томаты, огурцы, фета, оливки, красный лук, орегано", "image": "images/dishes/2-greek.jpg", "featured": false },
-    { "id": 3, "name": "Холодец домашний", "category": "appetizer", "price": 450, "weight": "200 г", "description": "Говядина, говяжий бульон, хрен, горчица", "image": "images/dishes/21-kholodets.jpg", "featured": false },
-    { "id": 4, "name": "Том Ям с креветками", "category": "soup", "price": 690, "weight": "350 г", "description": "Кокосовое молоко, креветки, грибы, лемонграсс, острый перец", "image": "images/dishes/3-tom-yam.jpg", "featured": true },
-    { "id": 5, "name": "Борщ с говядиной", "category": "soup", "price": 450, "weight": "350 г", "description": "Классический борщ, сметана, зелень, пампушка с чесноком", "image": "images/dishes/4-borscht.jpg", "featured": true },
-    { "id": 6, "name": "Рамен с курицей", "category": "soup", "price": 620, "weight": "400 г", "description": "Куриный бульон, лапша, яйцо пашот, нори, зелёный лук", "image": "images/dishes/13-ramen.jpg", "featured": false },
-    { "id": 7, "name": "Окрошка на квасе", "category": "soup", "price": 390, "weight": "350 г", "description": "Квас, картофель, огурец, редис, яйцо, зелень", "image": "images/dishes/22-okroshka.jpg", "featured": false },
-    { "id": 8, "name": "Стейк рибай", "category": "main", "price": 1890, "weight": "300 г", "description": "Мраморная говядина, розмарин, чесночное масло, картофель", "image": "images/dishes/5-steak.jpg", "featured": true },
-    { "id": 9, "name": "Паста карбонара", "category": "main", "price": 690, "weight": "320 г", "description": "Спагетти, бекон, желток, пармезан, чёрный перец", "image": "images/dishes/6-carbonara.jpg", "featured": false },
-    { "id": 10, "name": "Рыба на гриле", "category": "main", "price": 1290, "weight": "250 г", "description": "Филе лосося, лимон, спаржа, соус голландез", "image": "images/dishes/15-fish.jpg", "featured": true },
-    { "id": 11, "name": "Курица терияки", "category": "main", "price": 590, "weight": "280 г", "description": "Куриное филе, соус терияки, рис, кунжут", "image": "images/dishes/16-chicken.jpg", "featured": false },
-    { "id": 12, "name": "Суши-сет", "category": "main", "price": 1190, "weight": "8 шт", "description": "Филадельфия, Калифорния, ролл с лососем", "image": "images/dishes/17-sushi.jpg", "featured": false },
-    { "id": 13, "name": "Бургер с говядиной", "category": "main", "price": 650, "weight": "350 г", "description": "Котлета из мраморной говядины, чеддер, томаты, соус", "image": "images/dishes/18-burger.jpg", "featured": false },
-    { "id": 14, "name": "Пицца Маргарита", "category": "main", "price": 590, "weight": "400 г", "description": "Томатный соус, моцарелла, базилик, оливковое масло", "image": "images/dishes/12-pizza.jpg", "featured": false },
-    { "id": 15, "name": "Боул с киноа", "category": "main", "price": 520, "weight": "300 г", "description": "Киноа, авокадо, черри, шпинат, заправка", "image": "images/dishes/11-bowl.jpg", "featured": false },
-    { "id": 16, "name": "Овощной салат", "category": "main", "price": 380, "weight": "200 г", "description": "Сезонные овощи, зелень, оливковое масло", "image": "images/dishes/14-salad.jpg", "featured": false },
-    { "id": 17, "name": "Тирамису", "category": "dessert", "price": 390, "weight": "150 г", "description": "Савоярди, маскарпоне, эспрессо, какао", "image": "images/dishes/7-tiramisu.jpg", "featured": true },
-    { "id": 18, "name": "Чизкейк Нью-Йорк", "category": "dessert", "price": 420, "weight": "160 г", "description": "Сливочный сыр, песочная основа, ягодный соус", "image": "images/dishes/8-cheesecake.jpg", "featured": false },
-    { "id": 19, "name": "Мороженое", "category": "dessert", "price": 290, "weight": "120 г", "description": "Три шарика на выбор, топпинг", "image": "images/dishes/20-icecream.jpg", "featured": false },
-    { "id": 20, "name": "Домашний лимонад", "category": "beverage", "price": 290, "weight": "400 мл", "description": "Лимон, мята, имбирь, газированная вода", "image": "images/dishes/9-lemonade.jpg", "featured": false },
-    { "id": 21, "name": "Кофе", "category": "beverage", "price": 250, "weight": "200 мл", "description": "Эспрессо, американо, капучино на выбор", "image": "images/dishes/10-coffee.jpg", "featured": false },
-    { "id": 22, "name": "Смузи", "category": "beverage", "price": 320, "weight": "350 мл", "description": "Фрукты, ягоды, йогурт", "image": "images/dishes/19-smoothie.jpg", "featured": false }
+    {
+      "id": 1,
+      "name": "Цезарь с курицей",
+      "category": "appetizer",
+      "price": 590,
+      "weight": "250 г",
+      "description": "Романо, куриное филе, пармезан, гренки, соус цезарь",
+      "image": "images/dishes/1-caesar.jpg",
+      "featured": false
+    },
+    {
+      "id": 2,
+      "name": "Греческий салат",
+      "category": "appetizer",
+      "price": 490,
+      "weight": "220 г",
+      "description": "Томаты, огурцы, фета, оливки, красный лук, орегано",
+      "image": "images/dishes/2-greek.jpg",
+      "featured": false
+    },
+    {
+      "id": 3,
+      "name": "Холодец домашний",
+      "category": "appetizer",
+      "price": 450,
+      "weight": "200 г",
+      "description": "Говядина, говяжий бульон, хрен, горчица",
+      "image": "images/dishes/21-kholodets.jpg",
+      "featured": false
+    },
+    {
+      "id": 4,
+      "name": "Том Ям с креветками",
+      "category": "soup",
+      "price": 690,
+      "weight": "350 г",
+      "description": "Кокосовое молоко, креветки, грибы, лемонграсс, острый перец",
+      "image": "images/dishes/3-tom-yam.jpg",
+      "featured": true
+    },
+    {
+      "id": 5,
+      "name": "Борщ с говядиной",
+      "category": "soup",
+      "price": 450,
+      "weight": "350 г",
+      "description": "Классический борщ, сметана, зелень, пампушка с чесноком",
+      "image": "images/dishes/4-borscht.jpg",
+      "featured": true
+    },
+    {
+      "id": 6,
+      "name": "Рамен с курицей",
+      "category": "soup",
+      "price": 620,
+      "weight": "400 г",
+      "description": "Куриный бульон, лапша, яйцо пашот, нори, зелёный лук",
+      "image": "images/dishes/13-ramen.jpg",
+      "featured": false
+    },
+    {
+      "id": 7,
+      "name": "Окрошка на квасе",
+      "category": "soup",
+      "price": 390,
+      "weight": "350 г",
+      "description": "Квас, картофель, огурец, редис, яйцо, зелень",
+      "image": "images/dishes/22-okroshka.jpg",
+      "featured": false
+    },
+    {
+      "id": 8,
+      "name": "Стейк рибай",
+      "category": "main",
+      "price": 1890,
+      "weight": "300 г",
+      "description": "Мраморная говядина, розмарин, чесночное масло, картофель",
+      "image": "images/dishes/5-steak.jpg",
+      "featured": true
+    },
+    {
+      "id": 9,
+      "name": "Паста карбонара",
+      "category": "main",
+      "price": 690,
+      "weight": "320 г",
+      "description": "Спагетти, бекон, желток, пармезан, чёрный перец",
+      "image": "images/dishes/6-carbonara.jpg",
+      "featured": false
+    },
+    {
+      "id": 10,
+      "name": "Рыба на гриле",
+      "category": "main",
+      "price": 1290,
+      "weight": "250 г",
+      "description": "Филе лосося, лимон, спаржа, соус голландез",
+      "image": "images/dishes/15-fish.jpg",
+      "featured": true
+    },
+    {
+      "id": 11,
+      "name": "Курица терияки",
+      "category": "main",
+      "price": 590,
+      "weight": "280 г",
+      "description": "Куриное филе, соус терияки, рис, кунжут",
+      "image": "images/dishes/16-chicken.jpg",
+      "featured": false
+    },
+    {
+      "id": 12,
+      "name": "Суши-сет",
+      "category": "main",
+      "price": 1190,
+      "weight": "8 шт",
+      "description": "Филадельфия, Калифорния, ролл с лососем",
+      "image": "images/dishes/17-sushi.jpg",
+      "featured": false
+    },
+    {
+      "id": 13,
+      "name": "Бургер с говядиной",
+      "category": "main",
+      "price": 650,
+      "weight": "350 г",
+      "description": "Котлета из мраморной говядины, чеддер, томаты, соус",
+      "image": "images/dishes/18-burger.jpg",
+      "featured": false
+    },
+    {
+      "id": 14,
+      "name": "Пицца Маргарита",
+      "category": "main",
+      "price": 590,
+      "weight": "400 г",
+      "description": "Томатный соус, моцарелла, базилик, оливковое масло",
+      "image": "images/dishes/12-pizza.jpg",
+      "featured": false
+    },
+    {
+      "id": 15,
+      "name": "Боул с киноа",
+      "category": "main",
+      "price": 520,
+      "weight": "300 г",
+      "description": "Киноа, авокадо, черри, шпинат, заправка",
+      "image": "images/dishes/11-bowl.jpg",
+      "featured": false
+    },
+    {
+      "id": 16,
+      "name": "Овощной салат",
+      "category": "main",
+      "price": 380,
+      "weight": "200 г",
+      "description": "Сезонные овощи, зелень, оливковое масло",
+      "image": "images/dishes/14-salad.jpg",
+      "featured": false
+    },
+    {
+      "id": 17,
+      "name": "Тирамису",
+      "category": "dessert",
+      "price": 390,
+      "weight": "150 г",
+      "description": "Савоярди, маскарпоне, эспрессо, какао",
+      "image": "images/dishes/7-tiramisu.jpg",
+      "featured": true
+    },
+    {
+      "id": 18,
+      "name": "Чизкейк Нью-Йорк",
+      "category": "dessert",
+      "price": 420,
+      "weight": "160 г",
+      "description": "Сливочный сыр, песочная основа, ягодный соус",
+      "image": "images/dishes/8-cheesecake.jpg",
+      "featured": false
+    },
+    {
+      "id": 19,
+      "name": "Мороженое",
+      "category": "dessert",
+      "price": 290,
+      "weight": "120 г",
+      "description": "Три шарика на выбор, топпинг",
+      "image": "images/dishes/20-icecream.jpg",
+      "featured": false
+    },
+    {
+      "id": 20,
+      "name": "Домашний лимонад",
+      "category": "beverage",
+      "price": 290,
+      "weight": "400 мл",
+      "description": "Лимон, мята, имбирь, газированная вода",
+      "image": "images/dishes/9-lemonade.jpg",
+      "featured": false
+    },
+    {
+      "id": 21,
+      "name": "Кофе",
+      "category": "beverage",
+      "price": 250,
+      "weight": "200 мл",
+      "description": "Эспрессо, американо, капучино на выбор",
+      "image": "images/dishes/10-coffee.jpg",
+      "featured": false
+    },
+    {
+      "id": 22,
+      "name": "Смузи",
+      "category": "beverage",
+      "price": 320,
+      "weight": "350 мл",
+      "description": "Фрукты, ягоды, йогурт",
+      "image": "images/dishes/19-smoothie.jpg",
+      "featured": false
+    }
   ],
   "team": [
-    { "name": "Александр Петров", "role": "Шеф-повар", "experience": "20 лет опыта", "photo": "images/team/1-chef.jpg" },
-    { "name": "Мария Соколова", "role": "Су-шеф", "experience": "12 лет опыта", "photo": "images/team/2-sous-chef.jpg" },
-    { "name": "Дмитрий Козлов", "role": "Шеф-кондитер", "experience": "8 лет опыта", "photo": "images/team/3-pastry.jpg" },
-    { "name": "Елена Морозова", "role": "Сомелье", "experience": "10 лет опыта", "photo": "images/team/4-sommelier.jpg" }
+    {
+      "name": "Антонио Бьянки",
+      "role": "Шеф-повар",
+      "experience": "15 лет опыта в ресторанах Мишлен",
+      "photo": "images/team/1-chef.jpg"
+    },
+    {
+      "name": "Анастасия Костюренко",
+      "role": "Су-шеф",
+      "experience": "Специалист по итальянской кухне",
+      "photo": "images/team/2-sous-chef.jpg"
+    },
+    {
+      "name": "Дмитрий Волков",
+      "role": "Кондитер",
+      "experience": "Автор уникальных десертов",
+      "photo": "images/team/3-pastry.jpg"
+    },
+    {
+      "name": "Елена Преображенская",
+      "role": "Сомелье",
+      "experience": "Эксперт по винным сочетаниям",
+      "photo": "images/team/4-sommelier.jpg"
+    }
   ]
 }

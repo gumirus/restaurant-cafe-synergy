@@ -42,13 +42,25 @@
   function renderTeam(team) {
     const grid = document.getElementById('teamGrid');
     if (!grid) return;
-    grid.innerHTML = team.map(m => `
-      <div class="team-card fade-in">
+    grid.innerHTML = team.map(m => {
+      const isChef = /шеф/i.test(m.role);
+      return `
+      <div class="team-card fade-in${isChef ? ' team-card-link' : ''}"
+           ${isChef ? 'data-chef="1" title="Открыть страницу шефа"' : ''}>
         <div class="team-photo"><img src="${App.escapeHtml(m.photo)}" alt="${App.escapeHtml(m.name)}" loading="lazy"></div>
         <h3>${App.escapeHtml(m.name)}</h3>
         <p class="team-role">${App.escapeHtml(m.role)}</p>
         <p class="team-exp">${App.escapeHtml(m.experience)}</p>
-      </div>`).join('');
+        ${isChef ? '<span class="team-more">О шефе →</span>' : ''}
+      </div>`;
+    }).join('');
+
+    /* Клик по шефу — на его страницу */
+    grid.querySelectorAll('[data-chef]').forEach(card => {
+      card.addEventListener('click', () => {
+        location.href = 'about.html#chef';
+      });
+    });
   }
 
   /* ---------- Бронирование ---------- */

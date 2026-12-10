@@ -34,7 +34,7 @@
 
   function teamCard(m) {
     return `
-      <article class="team-card fade-in">
+      <article class="team-card fade-in" ${m.role === 'Шеф-повар' ? 'data-chef="1" style="cursor:pointer"' : ''}>
         <div class="team-photo">
           <img src="${App.escapeHtml(m.photo)}" alt="${App.escapeHtml(m.name)}" loading="lazy">
         </div>
@@ -62,6 +62,13 @@
     if (grid) {
       grid.innerHTML = TEAM.map(teamCard).join('');
       App.refreshFadeIn();
+
+      /* клик по карточке шефа — к его блоку */
+      grid.querySelectorAll('[data-chef]').forEach(card => {
+        card.addEventListener('click', () => {
+          document.getElementById('chef')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     }
     initFaq();
   }
