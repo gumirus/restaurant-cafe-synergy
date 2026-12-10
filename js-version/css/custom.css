@@ -4061,3 +4061,22 @@
     color: #6BA368;
     font-weight: 600;
 }
+
+
+/* ========== ПРЕДУПРЕЖДЕНИЕ О ПРЕДВАРИТЕЛЬНОЙ СУММЕ ========== */
+.bn-disclaimer {
+    margin: 14px 0 6px;
+    padding: 12px 14px;
+    background: #FFF8E6;
+    border-left: 3px solid #C9A227;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: #6B5A1F;
+}
+
+.bn-disclaimer strong {
+    color: #4A3D12;
+    display: block;
+    margin-bottom: 3px;
+}
