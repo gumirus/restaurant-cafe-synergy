@@ -4027,3 +4027,37 @@
 .bn-opt-title {
     display: block;
 }
+
+
+/* ========== ПОВОД: недоступные форматы и услуги ========== */
+.bn-opt-disabled {
+    opacity: .38;
+    cursor: not-allowed;
+}
+
+.bn-opt-disabled input {
+    cursor: not-allowed;
+}
+
+.bn-extra-blocked {
+    opacity: .4;
+    cursor: not-allowed;
+    position: relative;
+}
+
+.bn-extra-blocked span {
+    text-decoration: line-through;
+}
+
+.bn-extra-blocked::after {
+    content: 'недоступно';
+    font-size: 10px;
+    color: #C62828;
+    margin-left: 6px;
+    font-style: italic;
+}
+
+#bnDiscountSum {
+    color: #6BA368;
+    font-weight: 600;
+}
