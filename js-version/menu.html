@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Меню — Точка Кипения</title>
+    <meta name="description" content="Меню ресторана «Точка Кипения»: закуски, первые и основные блюда, десерты, напитки.">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/custom.css">
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+</head>
+<body>
+
+<header class="header scrolled" id="header">
+    <div class="container">
+        <a href="index.html" class="logo">
+            <picture>
+                <source media="(max-width: 900px)" srcset="images/logo-icon.svg">
+                <img src="images/logo.svg" alt="Точка Кипения" height="50">
+            </picture>
+        </a>
+        <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span class="burger-line"></span><span class="burger-line"></span><span class="burger-line"></span>
+        </button>
+        <nav class="nav" id="mainNav">
+            <ul>
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="menu.html" class="active">Меню</a></li>
+                <li><a href="index.html#about">О нас</a></li>
+                <li><a href="index.html#booking">Бронирование</a></li>
+                <li><a href="reviews.html">Отзывы</a></li>
+                <li><a href="index.html#contact">Контакты</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="login.html" class="btn-outline">Войти</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="menu-section" style="padding-top:140px">
+        <div class="container">
+            <h2 class="section-title">Наше <span>меню</span></h2>
+            <p class="section-subtitle">Блюда из свежих продуктов — выберите категорию или найдите по названию</p>
+
+            <div class="menu-filters">
+                <div class="filter-chips" id="categoryChips"></div>
+                <input type="search" id="searchInput" class="menu-search" placeholder="Поиск по меню…" aria-label="Поиск">
+            </div>
+
+            <p id="resultsCount" class="results-count"></p>
+            <div class="dishes-grid" id="menuGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-inner">
+            <p>© 2026 Точка Кипения — ресторан премиум-кухни</p>
+            <p>Производственная практика ПМ.09 · Гумиров Р. Р.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/menu.js"></script>
+</body>
+</html>

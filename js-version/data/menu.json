@@ -1,0 +1,33 @@
+{
+  "categories": [
+    { "id": "all", "name": "Все блюда" },
+    { "id": "appetizer", "name": "Закуски" },
+    { "id": "soup", "name": "Первые блюда" },
+    { "id": "main", "name": "Основные блюда" },
+    { "id": "dessert", "name": "Десерты" },
+    { "id": "beverage", "name": "Напитки" }
+  ],
+  "dishes": [
+    { "id": 1, "name": "Брускетта с томатами", "category": "appetizer", "price": 390, "weight": "180 г", "description": "Хрустящий багет, томаты черри, базилик, чеснок, оливковое масло", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 2, "name": "Карпаччо из говядины", "category": "appetizer", "price": 690, "weight": "120 г", "description": "Тонко нарезанная говядина, руккола, пармезан, каперсы", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 3, "name": "Сырная тарелка", "category": "appetizer", "price": 890, "weight": "250 г", "description": "Пять видов сыра, мёд, орехи, виноград", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 4, "name": "Борщ с говядиной", "category": "soup", "price": 450, "weight": "350 г", "description": "Классический борщ, сметана, свежая зелень, пампушка с чесноком", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 5, "name": "Крем-суп из тыквы", "category": "soup", "price": 380, "weight": "300 г", "description": "Тыква, сливки, имбирь, тыквенные семечки", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 6, "name": "Стейк рибай", "category": "main", "price": 1890, "weight": "300 г", "description": "Мраморная говядина, розмарин, чесночное масло, картофель по-деревенски", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 7, "name": "Паста карбонара", "category": "main", "price": 690, "weight": "320 г", "description": "Спагетти, бекон, желток, пармезан, чёрный перец", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 8, "name": "Лосось на гриле", "category": "main", "price": 1290, "weight": "250 г", "description": "Филе лосося, лимон, спаржа, соус голландез", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 9, "name": "Курица терияки", "category": "main", "price": 590, "weight": "280 г", "description": "Куриное филе, соус терияки, рис, кунжут, овощи", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 10, "name": "Ризотто с грибами", "category": "main", "price": 650, "weight": "300 г", "description": "Рис арборио, белые грибы, пармезан, трюфельное масло", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 11, "name": "Тирамису", "category": "dessert", "price": 390, "weight": "150 г", "description": "Савоярди, маскарпоне, эспрессо, какао", "image": "images/placeholder.jpg", "featured": true },
+    { "id": 12, "name": "Чизкейк Нью-Йорк", "category": "dessert", "price": 420, "weight": "160 г", "description": "Сливочный сыр, песочная основа, ягодный соус", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 13, "name": "Домашний лимонад", "category": "beverage", "price": 290, "weight": "400 мл", "description": "Лимон, мята, имбирь, газированная вода", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 14, "name": "Капучино", "category": "beverage", "price": 250, "weight": "200 мл", "description": "Эспрессо, вспененное молоко", "image": "images/placeholder.jpg", "featured": false },
+    { "id": 15, "name": "Чай с чабрецом", "category": "beverage", "price": 220, "weight": "400 мл", "description": "Чёрный чай, чабрец, мёд, лимон", "image": "images/placeholder.jpg", "featured": false }
+  ],
+  "team": [
+    { "name": "Александр Петров", "role": "Шеф-повар", "experience": "20 лет опыта", "photo": "images/default-avatar.svg" },
+    { "name": "Мария Соколова", "role": "Су-шеф", "experience": "12 лет опыта", "photo": "images/default-avatar.svg" },
+    { "name": "Дмитрий Козлов", "role": "Шеф-кондитер", "experience": "8 лет опыта", "photo": "images/default-avatar.svg" },
+    { "name": "Елена Морозова", "role": "Сомелье", "experience": "10 лет опыта", "photo": "images/default-avatar.svg" }
+  ]
+}
