@@ -527,6 +527,7 @@
               <input type="text" id="apName" value="${esc(u.name || '')}" placeholder="Введите ваше имя">
               <div class="photo-hint" style="margin-top:6px">
                 Впишите своё имя — оно будет в шапке админки.
+                Можно не вписывать, если ниже выбрана карточка сотрудника.
               </div>
             </div>
             <div class="admin-field">
@@ -1081,15 +1082,26 @@
     if (avatar) users[idx].avatar = avatar;
     else delete users[idx].avatar;
 
-    if (!users[idx].name) { toast('Имя не может быть пустым', 'error'); return; }
-
     /* переносим в карточку сотрудника ТОЛЬКО если владелец явно включил галочку */
     const linkEl = $('#apShowOnSite');
     const linkId = $('#apStaffId')?.value || '';
     const teamCopy = teamList().map(m => ({ ...m }));
     const mate = linkId ? teamCopy.find(m => m.id === linkId) : null;
+    const wantsSite = !!(linkEl && linkEl.checked && mate);
 
-    if (linkEl && linkEl.checked && mate) {
+    /* имя можно не вписывать, если выбрана карточка — берём её имя */
+    if (!users[idx].name && wantsSite) {
+      users[idx].name = mate.name;
+      const el = $('#apName');
+      if (el) el.value = mate.name;
+    }
+
+    if (!users[idx].name) {
+      toast('Впишите имя или выберите карточку сотрудника', 'error');
+      return;
+    }
+
+    if (wantsSite) {
       mate.name = users[idx].name;
       if (users[idx].avatar) mate.photo = users[idx].avatar;
       if (users[idx].bio) mate.experience = users[idx].bio;
