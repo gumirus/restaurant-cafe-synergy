@@ -57,7 +57,13 @@
     <div class="container profile-wrap" id="profileView" style="display:none">
 
         <div class="profile-head">
-            <div class="profile-avatar" id="avatar">?</div>
+            <div class="profile-avatar-wrap">
+                <div class="profile-avatar" id="avatar">?</div>
+                <label class="avatar-upload" for="avatarInput" title="Изменить фото">
+                    📷
+                    <input type="file" id="avatarInput" accept="image/*" hidden>
+                </label>
+            </div>
             <div>
                 <h1 class="profile-name" id="userName">Гость</h1>
                 <p class="profile-email" id="userEmail"></p>

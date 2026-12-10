@@ -29,6 +29,7 @@
     document.getElementById('profileView').style.display = '';
 
     fillUser();
+    bindAvatarUpload();
     bindTabs();
     renderBookings();
     renderReviews();
@@ -53,7 +54,73 @@
     document.getElementById('userName').textContent = name;
     document.getElementById('userEmail').textContent = email;
     document.getElementById('userSince').textContent = since ? 'С нами с ' + since : '';
-    document.getElementById('avatar').textContent = name.trim()[0]?.toUpperCase() || '?';
+
+    const avatar = document.getElementById('avatar');
+    if (user?.avatar) {
+      avatar.innerHTML = `<img src="${user.avatar}" alt="${App.escapeHtml(name)}">`;
+      avatar.classList.add('has-photo');
+    } else {
+      avatar.textContent = name.trim()[0]?.toUpperCase() || '?';
+      avatar.classList.remove('has-photo');
+    }
+  }
+
+  /* ---------- Загрузка фото профиля ---------- */
+  function bindAvatarUpload() {
+    const input = document.getElementById('avatarInput');
+    if (!input) return;
+
+    input.addEventListener('change', e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        App.toast('Выберите изображение', 'error');
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        App.toast('Файл больше 3 МБ', 'error');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const dataUrl = ev.target.result;
+
+        /* Сжимаем до 300×300, чтобы не раздувать localStorage */
+        const img = new Image();
+        img.onload = () => {
+          const size = 300;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+          const compressed = canvas.toDataURL('image/jpeg', 0.85);
+
+          const users = App.storage.get(USERS_KEY, []);
+          const idx = users.findIndex(u =>
+            u.login.toLowerCase() === (session.login || '').toLowerCase());
+          if (idx === -1) { App.toast('Пользователь не найден', 'error'); return; }
+
+          users[idx].avatar = compressed;
+          const ok = App.storage.set(USERS_KEY, users);
+          if (!ok) { App.toast('Не удалось сохранить фото', 'error'); return; }
+
+          fillUser();
+          App.toast('Фото обновлено');
+        };
+        img.onerror = () => App.toast('Не удалось прочитать изображение', 'error');
+        img.src = dataUrl;
+      };
+      reader.onerror = () => App.toast('Ошибка чтения файла', 'error');
+      reader.readAsDataURL(file);
+    });
   }
 
   /* ---------- Вкладки ---------- */

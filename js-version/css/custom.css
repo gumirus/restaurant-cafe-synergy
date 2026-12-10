@@ -1038,3 +1038,58 @@
 .profile-tabs {
     margin-bottom: 24px !important;
 }
+
+
+/* ========== АВАТАР: фото и загрузка ========== */
+.profile-avatar-wrap {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.profile-avatar {
+    overflow: hidden;
+}
+
+.profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.profile-avatar.has-photo {
+    background: none;
+    padding: 0;
+}
+
+.avatar-upload {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 30px;
+    height: 30px;
+    background: var(--color-primary, #D4A853);
+    color: #fff;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,.2);
+    border: 2px solid #fff;
+    transition: transform .2s, background .2s;
+    user-select: none;
+}
+
+.avatar-upload:hover {
+    transform: scale(1.1);
+    background: var(--color-primary-hover, #c49a3f);
+}
+
+/* Аватар в шапке, если есть фото */
+.header-actions a.user-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
