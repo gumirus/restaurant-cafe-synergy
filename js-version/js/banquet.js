@@ -31,8 +31,18 @@
   const $ = id => document.getElementById(id);
 
   /* ---------- Расчёт ---------- */
+  const MAX_GUESTS = 100;
+  const MIN_GUESTS = 5;
+
   function readForm() {
-    const guests = parseInt($('bnGuests')?.value, 10) || 0;
+    const el = $('bnGuests');
+    let guests = parseInt(el?.value, 10) || 0;
+
+    /* жёстко держим в пределах 5–100 прямо при вводе */
+    if (guests > MAX_GUESTS) {
+      guests = MAX_GUESTS;
+      if (el) el.value = MAX_GUESTS;
+    }
 
     const formatEl = document.querySelector('input[name="bnFormat"]:checked');
     const format = formatEl ? formatEl.value : 'banquet';
