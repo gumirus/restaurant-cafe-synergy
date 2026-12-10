@@ -26,6 +26,49 @@
   /* надбавка за зал, % */
   const HALL_RATE = { main: 0, terrace: 10, vip: 25 };
 
+  /* что входит в каждый формат */
+  const COMPOSITION = {
+    banquet: {
+      title: 'Банкет — что входит',
+      note: 'Полноценное застолье за столами, 2–3 часа',
+      items: [
+        'Салат на выбор (3 варианта)',
+        'Суп',
+        'Горячее на выбор: мясо, рыба или птица',
+        'Гарнир',
+        'Десерт',
+        'Напиток: морс, лимонад или вода',
+        'Хлеб, масло',
+        'Обслуживание официантами'
+      ]
+    },
+    buffet: {
+      title: 'Фуршет — что входит',
+      note: 'Закуски на один укус, гости стоят, 1–1,5 часа',
+      items: [
+        'Канапе (3 вида)',
+        'Тарталетки с начинкой',
+        'Профитроли',
+        'Сырная тарелка',
+        'Фруктовая нарезка',
+        'Овощные палочки с соусом',
+        'Напитки: вино, вода, морс',
+        'Посуда и салфетки'
+      ]
+    },
+    coffee: {
+      title: 'Кофе-брейк — что входит',
+      note: 'Короткая пауза 15–30 минут',
+      items: [
+        'Кофе или чай (2 чашки)',
+        'Круассан или печенье',
+        'Фрукты',
+        'Вода',
+        'Сахар, сливки'
+      ]
+    }
+  };
+
   const fmt = n => n.toLocaleString('ru-RU') + ' ₽';
 
   const $ = id => document.getElementById(id);
@@ -71,6 +114,26 @@
     return { perPerson, menuSum, hallRate, hallSum, extrasSum, total, guests };
   }
 
+  /* ---------- Состав ---------- */
+  function renderComposition(format) {
+    const box = $('bnComposition');
+    if (!box) return;
+
+    const c = COMPOSITION[format];
+    if (!c) { box.innerHTML = ''; return; }
+
+    box.innerHTML = `
+      <div class="bn-comp-card">
+        <div class="bn-comp-head">
+          <strong>${c.title}</strong>
+          <span>${c.note}</span>
+        </div>
+        <ul class="bn-comp-list">
+          ${c.items.map(i => `<li>${i}</li>`).join('')}
+        </ul>
+      </div>`;
+  }
+
   /* ---------- Отрисовка ---------- */
   function render() {
     const form = readForm();
@@ -91,6 +154,9 @@
     } else {
       extrasRow.style.display = 'none';
     }
+
+    /* состав выбранного формата */
+    renderComposition(form.format);
 
     /* без гостей итог не считаем — показываем прочерк */
     $('bnTotal').textContent = valid ? fmt(r.total) : '—';
