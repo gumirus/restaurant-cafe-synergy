@@ -174,12 +174,12 @@
 
       if (!admin) {
         admin = {
-          name: 'Антонио Бьянки',
+          name: '',
           login: 'admin@beanscene.ru',
           password: hash('admin123'),
           role: 'admin',
-          phone: '+7 (999) 123-45-67',
-          bio: 'Шеф-повар ресторана «Точка Кипения». 15 лет опыта в ресторанах Мишлен.',
+          phone: '',
+          bio: '',
           created: new Date().toISOString()
         };
         users.push(admin);

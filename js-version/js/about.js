@@ -8,6 +8,7 @@
   /* Команда с полными описаниями */
   const TEAM_BASE = [
     {
+      id: 'staff-1',
       name: 'Антонио Бьянки',
       role: 'Шеф-повар',
       short: '15 лет опыта в ресторанах Мишлен',
@@ -24,6 +25,7 @@
       ]
     },
     {
+      id: 'staff-2',
       name: 'Анастасия Костюренко',
       role: 'Су-шеф',
       short: 'Специалист по итальянской кухне',
@@ -40,6 +42,7 @@
       ]
     },
     {
+      id: 'staff-3',
       name: 'Дмитрий Волков',
       role: 'Кондитер',
       short: 'Автор уникальных десертов',
@@ -56,6 +59,7 @@
       ]
     },
     {
+      id: 'staff-4',
       name: 'Елена Преображенская',
       role: 'Сомелье',
       short: 'Эксперт по винным сочетаниям',
@@ -78,9 +82,14 @@
   try {
     const saved = JSON.parse(localStorage.getItem('tk_team') || 'null');
     if (Array.isArray(saved) && saved.length) {
-      TEAM = saved.map((m, i) => {
-        const base = TEAM_BASE.find(b => b.name === m.name) || TEAM_BASE[i] || {};
+      const visible = saved.filter(m => !m.hidden);
+      TEAM = visible.map((m, i) => {
+        /* сопоставляем по id, запасной вариант — по имени, потом по порядку */
+        const base = (m.id && TEAM_BASE.find(b => b.id === m.id))
+          || TEAM_BASE.find(b => b.name === m.name)
+          || TEAM_BASE[i] || {};
         return {
+          id: m.id || base.id,
           name: m.name || base.name,
           role: m.role || base.role,
           short: m.experience || base.short || '',

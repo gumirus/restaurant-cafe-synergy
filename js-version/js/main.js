@@ -238,7 +238,7 @@
       let team = menuData.team || [];
       try {
         const saved = JSON.parse(localStorage.getItem('tk_team') || 'null');
-        if (Array.isArray(saved) && saved.length) team = saved;
+        if (Array.isArray(saved) && saved.length) team = saved.filter(m => !m.hidden);
       } catch (e) { /* ignore */ }
       renderTeam(team);
 

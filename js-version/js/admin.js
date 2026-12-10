@@ -524,7 +524,10 @@
 
             <div class="admin-field">
               <label>Имя</label>
-              <input type="text" id="apName" value="${esc(u.name || '')}">
+              <input type="text" id="apName" value="${esc(u.name || '')}" placeholder="Введите ваше имя">
+              <div class="photo-hint" style="margin-top:6px">
+                Впишите своё имя — оно будет в шапке админки.
+              </div>
             </div>
             <div class="admin-field">
               <label>Email (логин)</label>
@@ -538,6 +541,22 @@
               <label>О себе</label>
               <textarea id="apBio" rows="4">${esc(u.bio || '')}</textarea>
             </div>
+
+            <div class="admin-field admin-link-block">
+              <label class="admin-check">
+                <input type="checkbox" id="apShowOnSite" ${u.staffId ? 'checked' : ''}>
+                <span>Показывать меня на сайте как сотрудника</span>
+              </label>
+              <div class="photo-hint" style="margin:6px 0 10px">
+                Выключено — гость вас не видит. Включено — ваша карточка
+                появится на главной и в разделе «О нас».
+              </div>
+              <select id="apStaffId" ${u.staffId ? '' : 'disabled'}>
+                <option value="">— выберите карточку —</option>
+                ${teamList().map(m => `<option value="${esc(m.id || '')}" ${u.staffId === m.id ? 'selected' : ''}>${esc(m.name)} — ${esc(m.role || '')}</option>`).join('')}
+              </select>
+            </div>
+
             <div class="admin-form-actions">
               <button type="submit" class="admin-btn admin-btn-primary">Сохранить</button>
             </div>
@@ -637,6 +656,15 @@
 
     if (name === 'profile') {
       $('#adminProfileForm')?.addEventListener('submit', saveAdminProfile);
+
+      /* галочка включает/выключает выбор карточки */
+      const chk = $('#apShowOnSite');
+      const sel = $('#apStaffId');
+      if (chk && sel) {
+        const sync = () => { sel.disabled = !chk.checked; };
+        chk.addEventListener('change', sync);
+        sync();
+      }
 
       $('#apPickPhoto')?.addEventListener('click', () => {
         pickImage(400, dataUrl => {
@@ -951,6 +979,7 @@
         if (bioEl) data.bio = bioEl.value.trim();
         next[index] = Object.assign({}, cur, data);
       } else {
+        data.id = 'staff-' + Date.now().toString(36);
         next.push(data);
       }
 
@@ -1054,18 +1083,39 @@
 
     if (!users[idx].name) { toast('Имя не может быть пустым', 'error'); return; }
 
-    set(K.users, users);
+    /* переносим в карточку сотрудника ТОЛЬКО если владелец явно включил галочку */
+    const linkEl = $('#apShowOnSite');
+    const linkId = $('#apStaffId')?.value || '';
+    const teamCopy = teamList().map(m => ({ ...m }));
+    const mate = linkId ? teamCopy.find(m => m.id === linkId) : null;
 
-    /* если админ — ещё и сотрудник, переносим имя/фото/опыт в карточку команды */
-    const team = teamList().map(m => ({ ...m }));
-    let mate = team.find(m => (m.name || '').trim().toLowerCase() === oldName);
-    if (!mate) mate = team.find(m => /шеф/i.test(m.role || ''));
-    if (mate) {
+    if (linkEl && linkEl.checked && mate) {
       mate.name = users[idx].name;
       if (users[idx].avatar) mate.photo = users[idx].avatar;
       if (users[idx].bio) mate.experience = users[idx].bio;
-      set(K.team, team);
+      mate.hidden = false;
+      users[idx].staffId = linkId;
+      set(K.team, teamCopy);
+    } else {
+      /* галочка снята — возвращаем карточке исходные данные сотрудника */
+      if (users[idx].staffId) {
+        const own = teamCopy.find(m => m.id === users[idx].staffId);
+        const base = (STATE.team || []).find(m => m.id === users[idx].staffId);
+        if (own) {
+          if (base) {
+            own.name = base.name;
+            own.role = base.role;
+            own.experience = base.experience;
+            own.photo = base.photo;
+          }
+          own.hidden = false;
+          set(K.team, teamCopy);
+        }
+      }
+      delete users[idx].staffId;
     }
+
+    set(K.users, users);
 
     STATE.user = users[idx];
     STATE.session.name = users[idx].name;
@@ -1078,7 +1128,7 @@
   /* ---------- Сайдбар: пользователь ---------- */
   function updateSidebarUser() {
     const u = STATE.user || {};
-    const name = u.name || 'Админ';
+    const name = (u.name || '').trim() || 'Администратор';
     $('#adminName').textContent = name;
 
     const av = $('#adminAvatar');
