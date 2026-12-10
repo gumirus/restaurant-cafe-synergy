@@ -161,6 +161,7 @@
       App.refreshFadeIn();
       App.bindDishCards(document.getElementById('specialsGrid'), menuData.dishes);
       App.bindDishCards(document.getElementById('popularDishes'), menuData.dishes);
+      App.bindTeamCards(document.getElementById('teamGrid'), menuData.team || []);
     } catch (err) {
       console.error('Не удалось загрузить данные:', err);
     }

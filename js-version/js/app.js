@@ -251,6 +251,62 @@ const App = (() => {
     });
   }
 
+  /* ---------- Модалка фото сотрудника ---------- */
+  let teamModalEl = null;
+
+  function ensureTeamModal() {
+    if (teamModalEl) return teamModalEl;
+    teamModalEl = document.createElement('div');
+    teamModalEl.className = 'team-modal-overlay';
+    teamModalEl.id = 'teamModal';
+    teamModalEl.innerHTML = `
+      <div class="team-modal-inner">
+        <img src="" alt="" id="tmImage">
+        <div class="team-modal-caption">
+          <h3 id="tmName"></h3>
+          <div class="role" id="tmRole"></div>
+          <div class="exp" id="tmExp"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(teamModalEl);
+
+    teamModalEl.addEventListener('click', e => {
+      if (e.target === teamModalEl) closeTeamModal();
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && teamModalEl.classList.contains('active')) closeTeamModal();
+    });
+    return teamModalEl;
+  }
+
+  function openTeamModal(member) {
+    const el = ensureTeamModal();
+    el.querySelector('#tmImage').src = member.photo;
+    el.querySelector('#tmImage').alt = member.name;
+    el.querySelector('#tmName').textContent = member.name;
+    el.querySelector('#tmRole').textContent = member.role;
+    el.querySelector('#tmExp').textContent = member.experience || '';
+    el.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeTeamModal() {
+    if (!teamModalEl) return;
+    teamModalEl.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function bindTeamCards(container, team) {
+    if (!container) return;
+    container.querySelectorAll('.team-card').forEach(card => {
+      const name = card.querySelector('h3')?.textContent.trim();
+      const member = team.find(m => m.name === name);
+      if (!member) return;
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', () => openTeamModal(member));
+    });
+  }
+
   function init() {
     highlightNav();
     initAnchorNav();
@@ -261,5 +317,5 @@ const App = (() => {
 
   document.addEventListener('DOMContentLoaded', init);
 
-  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn, openDishModal, closeDishModal, bindDishCards };
+  return { toast, escapeHtml, formatPrice, formatDate, plural, loadJson, storage, refreshFadeIn, openDishModal, closeDishModal, bindDishCards, openTeamModal, closeTeamModal, bindTeamCards };
 })();
