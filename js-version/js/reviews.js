@@ -133,6 +133,32 @@
     App.toast('Спасибо за отзыв!');
   }
 
+  /* Если пользователь вошёл — имя подставляем и блокируем */
+  function applyUserIdentity() {
+    const field = document.getElementById('reviewAuthor');
+    if (!field) return;
+
+    const hint = field.closest('.field')?.querySelector('.field-hint');
+    const session = App.storage.get('tk_session', null);
+
+    if (!session) {
+      if (hint) hint.innerHTML = '<a href="login.html">Войдите</a>, и имя подставится само';
+      return;
+    }
+
+    const users = App.storage.get('tk_users', []);
+    const user = users.find(u =>
+      u.login.toLowerCase() === (session.login || '').toLowerCase());
+
+    const name = user?.name || session.name;
+    if (!name) return;
+
+    field.value = name;
+    field.readOnly = true;
+    field.classList.add('input-disabled');
+    if (hint) hint.textContent = 'Имя из профиля — менять не нужно';
+  }
+
   async function init() {
     els.list = document.getElementById('reviewsList');
     els.total = document.getElementById('totalReviews');
@@ -140,6 +166,7 @@
     els.filter = document.getElementById('ratingFilter');
     els.form = document.getElementById('reviewForm');
     els.author = document.getElementById('reviewAuthor');
+    applyUserIdentity();
     els.text = document.getElementById('reviewText');
     els.dish = document.getElementById('reviewDish');
     els.rating = document.getElementById('ratingInput');
