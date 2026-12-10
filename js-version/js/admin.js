@@ -490,6 +490,12 @@
   /* ---------- Рендер: Профиль админа ---------- */
   function renderProfile() {
     const u = STATE.user || {};
+    /* если своего фото нет — берём из карточки сотрудника с таким же именем */
+    let profPhoto = u.avatar || '';
+    if (!profPhoto) {
+      const mate = teamList().find(m => (m.name || '').trim().toLowerCase() === (u.name || '').trim().toLowerCase());
+      if (mate && mate.photo) profPhoto = mate.photo;
+    }
 
     return `
       <div class="admin-panel" style="max-width:560px">
@@ -501,7 +507,7 @@
               <label>Фото профиля</label>
               <div class="photo-upload-block">
                 <div class="photo-preview photo-preview-round" id="apPreview">
-                  ${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : '<span>' + esc((u.name || 'A')[0].toUpperCase()) + '</span>'}
+                  ${profPhoto ? `<img src="${esc(profPhoto)}" alt="">` : '<span>' + esc((u.name || 'A')[0].toUpperCase()) + '</span>'}
                 </div>
                 <div class="photo-upload-actions">
                   <button type="button" class="admin-btn admin-btn-sm" id="apPickPhoto">📁 Загрузить фото</button>
