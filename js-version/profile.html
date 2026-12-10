@@ -68,6 +68,7 @@
                 <h1 class="profile-name" id="userName">Гость</h1>
                 <p class="profile-email" id="userEmail"></p>
                 <p class="profile-since" id="userSince"></p>
+                <p class="profile-bio" id="userBio"></p>
             </div>
         </div>
 
@@ -90,20 +91,32 @@
         <!-- Настройки -->
         <section class="profile-panel" id="panel-settings">
             <form class="settings-form" id="settingsForm">
+                <h3 class="settings-title">Мой профиль</h3>
+
                 <div class="field">
-                    <label for="setName">Имя</label>
-                    <input type="text" id="setName" placeholder="Ваше имя">
+                    <label for="setName">Имя *</label>
+                    <input type="text" id="setName" placeholder="Ваше имя" required>
                 </div>
+
                 <div class="field">
                     <label for="setEmail">Email</label>
                     <input type="email" id="setEmail" disabled>
-                    <div class="hint">Email изменить нельзя</div>
+                    <div class="hint">Email изменить нельзя — это логин</div>
                 </div>
+
                 <div class="field">
                     <label for="setPhone">Телефон</label>
                     <input type="tel" id="setPhone" placeholder="+7 (999) 123-45-67">
                 </div>
-                <button type="submit" class="btn">Сохранить</button>
+
+                <div class="field">
+                    <label for="setBio">О себе</label>
+                    <textarea id="setBio" rows="5"
+                        placeholder="Например: люблю стейки с кровью и тирамису. Хожу по пятницам."></textarea>
+                    <div class="hint">До 500 символов</div>
+                </div>
+
+                <button type="submit" class="btn">Сохранить изменения</button>
             </form>
 
             <div class="danger-zone">

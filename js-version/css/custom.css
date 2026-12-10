@@ -1093,3 +1093,39 @@
     align-items: center;
     gap: 8px;
 }
+
+
+/* Поля настроек: textarea */
+.settings-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--color-border, #E8E0D6);
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+.settings-form textarea:focus {
+    outline: none;
+    border-color: var(--color-primary, #D4A853);
+}
+
+.settings-title {
+    font-family: var(--font-heading, serif);
+    font-size: 22px;
+    color: var(--color-text, #2D2D2D);
+    margin-bottom: 20px;
+}
+
+/* «О себе» в шапке профиля */
+.profile-bio {
+    color: var(--color-text-light, #7A7A7A);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-top: 8px;
+    max-width: 520px;
+    white-space: pre-wrap;
+}

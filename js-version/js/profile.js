@@ -54,6 +54,11 @@
     document.getElementById('userName').textContent = name;
     document.getElementById('userEmail').textContent = email;
     document.getElementById('userSince').textContent = since ? 'С нами с ' + since : '';
+    const bioEl = document.getElementById('userBio');
+    if (bioEl) {
+      bioEl.textContent = user?.bio || '';
+      bioEl.style.display = user?.bio ? '' : 'none';
+    }
 
     const avatar = document.getElementById('avatar');
     if (user?.avatar) {
@@ -234,6 +239,7 @@
     document.getElementById('setName').value = user?.name || session.name || '';
     document.getElementById('setEmail').value = session.login || '';
     document.getElementById('setPhone').value = user?.phone || '';
+    document.getElementById('setBio').value = user?.bio || '';
   }
 
   function bindSettings() {
@@ -244,8 +250,10 @@
       e.preventDefault();
       const name = document.getElementById('setName').value.trim();
       const phone = document.getElementById('setPhone').value.trim();
+      const bio = document.getElementById('setBio').value.trim();
 
       if (name.length < 2) { App.toast('Имя слишком короткое', 'error'); return; }
+      if (bio.length > 500) { App.toast('«О себе» — не более 500 символов', 'error'); return; }
 
       const users = App.storage.get(USERS_KEY, []);
       const idx = users.findIndex(u => u.login.toLowerCase() === (session.login || '').toLowerCase());
@@ -253,6 +261,7 @@
 
       users[idx].name = name;
       users[idx].phone = phone;
+      users[idx].bio = bio;
       App.storage.set(USERS_KEY, users);
 
       session.name = name;
