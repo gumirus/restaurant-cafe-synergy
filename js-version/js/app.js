@@ -307,12 +307,33 @@ const App = (() => {
     });
   }
 
+  /* Кнопка в шапке: Войти или имя пользователя */
+  function initHeaderUser() {
+    const holder = document.querySelector('.header-actions');
+    if (!holder) return;
+
+    const session = storage.get('tk_session', null);
+    const link = holder.querySelector('a');
+    if (!link) return;
+
+    if (session && session.name) {
+      link.href = 'profile.html';
+      link.textContent = session.name.split(' ')[0];
+      link.classList.add('user-link');
+    } else {
+      link.href = 'login.html';
+      link.textContent = 'Войти';
+      link.classList.remove('user-link');
+    }
+  }
+
   function init() {
     highlightNav();
     initAnchorNav();
     initBurger();
     initFadeIn();
     initCounters();
+    initHeaderUser();
   }
 
   document.addEventListener('DOMContentLoaded', init);

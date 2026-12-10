@@ -1,0 +1,233 @@
+/* ==========================================================================
+   profile.js — личный кабинет «Точка Кипения»
+   ========================================================================== */
+'use strict';
+
+(() => {
+
+  const SESSION_KEY = 'tk_session';
+  const USERS_KEY = 'tk_users';
+  const BOOKINGS_KEY = 'tk_bookings';
+  const REVIEWS_KEY = 'tk_reviews';
+
+  let session = null;
+
+  /* ---------- Инициализация ---------- */
+  function init() {
+    session = App.storage.get(SESSION_KEY, null);
+
+    if (!session) {
+      document.getElementById('guestView').style.display = '';
+      document.getElementById('profileView').style.display = 'none';
+      const logout = document.getElementById('logoutBtn');
+      if (logout) logout.textContent = 'Войти';
+      if (logout) logout.href = 'login.html';
+      return;
+    }
+
+    document.getElementById('guestView').style.display = 'none';
+    document.getElementById('profileView').style.display = '';
+
+    fillUser();
+    bindTabs();
+    renderBookings();
+    renderReviews();
+    fillSettings();
+    bindSettings();
+    bindLogout();
+    bindDeleteAccount();
+  }
+
+  /* ---------- Данные пользователя ---------- */
+  function currentUser() {
+    return App.storage.get(USERS_KEY, []).find(u =>
+      u.login.toLowerCase() === (session.login || '').toLowerCase()) || null;
+  }
+
+  function fillUser() {
+    const user = currentUser();
+    const name = user?.name || session.name || 'Гость';
+    const email = session.login || '';
+    const since = user?.created ? App.formatDate(user.created.slice(0, 10)) : '';
+
+    document.getElementById('userName').textContent = name;
+    document.getElementById('userEmail').textContent = email;
+    document.getElementById('userSince').textContent = since ? 'С нами с ' + since : '';
+    document.getElementById('avatar').textContent = name.trim()[0]?.toUpperCase() || '?';
+  }
+
+  /* ---------- Вкладки ---------- */
+  function bindTabs() {
+    document.querySelectorAll('.profile-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.profile-panel').forEach(p => p.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('panel-' + tab.dataset.tab).classList.add('active');
+      });
+    });
+  }
+
+  /* ---------- Бронирования ---------- */
+  function renderBookings() {
+    const box = document.getElementById('bookingsList');
+    if (!box) return;
+
+    const bookings = App.storage.get(BOOKINGS_KEY, []);
+    const myName = (currentUser()?.name || session.name || '').trim().toLowerCase();
+    const mine = bookings.filter(b => !b.name || b.name.trim().toLowerCase() === myName);
+
+    if (!mine.length) {
+      box.innerHTML = `
+        <div class="empty-block">
+          <div class="empty-icon">📅</div>
+          <h3>Пока нет бронирований</h3>
+          <p>Забронируйте столик на главной странице</p>
+          <a href="index.html#booking" class="btn">Забронировать</a>
+        </div>`;
+      return;
+    }
+
+    const zones = { dining: 'Основной зал', terrace: 'Терраса', vip: 'VIP-зона' };
+    mine.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+
+    box.innerHTML = mine.map(b => `
+      <div class="profile-booking">
+        <div class="pb-left">
+          <div class="pb-date">${App.formatDate(b.date)}, ${b.time}</div>
+          <div class="pb-meta">${b.guests} ${App.plural(b.guests,'гость','гостя','гостей')} ·
+            ${zones[b.zone] || b.zone}</div>
+          ${b.comment ? `<div class="pb-comment">${App.escapeHtml(b.comment)}</div>` : ''}
+        </div>
+        <div class="pb-right">
+          <span class="pb-status">Подтверждено</span>
+          <button type="button" class="btn-remove" data-id="${b.id}">Отменить</button>
+        </div>
+      </div>`).join('');
+
+    box.querySelectorAll('.btn-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!confirm('Отменить бронирование?')) return;
+        const left = App.storage.get(BOOKINGS_KEY, []).filter(x => x.id !== Number(btn.dataset.id));
+        App.storage.set(BOOKINGS_KEY, left);
+        renderBookings();
+        App.toast('Бронирование отменено');
+      });
+    });
+  }
+
+  /* ---------- Отзывы ---------- */
+  function renderReviews() {
+    const box = document.getElementById('reviewsList');
+    if (!box) return;
+
+    const own = App.storage.get(REVIEWS_KEY, []);
+    if (!own.length) {
+      box.innerHTML = `
+        <div class="empty-block">
+          <div class="empty-icon">💬</div>
+          <h3>Вы ещё не оставляли отзывов</h3>
+          <p>Поделитесь впечатлением о блюдах</p>
+          <a href="reviews.html" class="btn">Оставить отзыв</a>
+        </div>`;
+      return;
+    }
+
+    box.innerHTML = own
+      .sort((a, b) => b.date.localeCompare(a.date))
+      .map(r => `
+        <div class="profile-review">
+          <div class="pr-head">
+            <div>
+              <strong>${App.escapeHtml(r.author)}</strong>
+              ${r.dishName ? `<div class="pr-dish">о блюде «${App.escapeHtml(r.dishName)}»</div>` : ''}
+            </div>
+            <div class="pr-right">
+              <div class="pr-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+              <div class="pr-date">${App.formatDate(r.date)}</div>
+            </div>
+          </div>
+          <p class="pr-text">${App.escapeHtml(r.text)}</p>
+          <button type="button" class="btn-remove" data-id="${r.id}">Удалить</button>
+        </div>`).join('');
+
+    box.querySelectorAll('.btn-remove').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!confirm('Удалить отзыв?')) return;
+        App.storage.set(REVIEWS_KEY, own.filter(r => r.id !== Number(btn.dataset.id)));
+        renderReviews();
+        App.toast('Отзыв удалён');
+      });
+    });
+  }
+
+  /* ---------- Настройки ---------- */
+  function fillSettings() {
+    const user = currentUser();
+    document.getElementById('setName').value = user?.name || session.name || '';
+    document.getElementById('setEmail').value = session.login || '';
+    document.getElementById('setPhone').value = user?.phone || '';
+  }
+
+  function bindSettings() {
+    const form = document.getElementById('settingsForm');
+    if (!form) return;
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('setName').value.trim();
+      const phone = document.getElementById('setPhone').value.trim();
+
+      if (name.length < 2) { App.toast('Имя слишком короткое', 'error'); return; }
+
+      const users = App.storage.get(USERS_KEY, []);
+      const idx = users.findIndex(u => u.login.toLowerCase() === (session.login || '').toLowerCase());
+      if (idx === -1) { App.toast('Пользователь не найден', 'error'); return; }
+
+      users[idx].name = name;
+      users[idx].phone = phone;
+      App.storage.set(USERS_KEY, users);
+
+      session.name = name;
+      App.storage.set(SESSION_KEY, session);
+
+      fillUser();
+      App.toast('Профиль обновлён');
+    });
+  }
+
+  /* ---------- Выход ---------- */
+  function bindLogout() {
+    const logout = document.getElementById('logoutBtn');
+    if (!logout) return;
+    logout.addEventListener('click', e => {
+      e.preventDefault();
+      localStorage.removeItem(SESSION_KEY);
+      App.toast('Вы вышли из аккаунта');
+      setTimeout(() => location.href = 'index.html', 700);
+    });
+  }
+
+  /* ---------- Удаление аккаунта ---------- */
+  function bindDeleteAccount() {
+    const btn = document.getElementById('deleteAccount');
+    if (!btn) return;
+
+    btn.addEventListener('click', () => {
+      if (!confirm('Удалить аккаунт? Это действие необратимо.')) return;
+      if (!confirm('Точно удалить? Все брони и отзывы будут потеряны.')) return;
+
+      const users = App.storage.get(USERS_KEY, [])
+        .filter(u => u.login.toLowerCase() !== (session.login || '').toLowerCase());
+      App.storage.set(USERS_KEY, users);
+      localStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(BOOKINGS_KEY);
+      localStorage.removeItem(REVIEWS_KEY);
+
+      App.toast('Аккаунт удалён');
+      setTimeout(() => location.href = 'index.html', 900);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();

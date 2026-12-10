@@ -52,7 +52,7 @@
 
       App.storage.set(SESSION_KEY, { name: found.name, login: found.login });
       App.toast('Добро пожаловать, ' + found.name + '!');
-      setTimeout(() => location.href = 'index.html', 900);
+      setTimeout(() => location.href = 'profile.html', 900);
     });
 
     /* Ссылка «Зарегистрироваться» открывает модалку регистрации */
@@ -155,7 +155,7 @@
       App.storage.set(SESSION_KEY, { name: name.value.trim(), login: email.value.trim() });
       App.toast('Аккаунт создан!');
       overlay.remove();
-      setTimeout(() => location.href = 'index.html', 900);
+      setTimeout(() => location.href = 'profile.html', 900);
     });
   }
 
