@@ -44,8 +44,10 @@ const App = (() => {
     return many;
   }
 
-  async function loadJson(path) {
-    const r = await fetch(path);
+  async  function loadJson(path) {
+    /* version-параметр отбивает кэш браузера при обновлении данных */
+    const url = path + (path.includes('?') ? '&' : '?') + 'v=20261211b';
+    const r = await fetch(url, { cache: 'no-store' });
     if (!r.ok) throw new Error('Не удалось загрузить ' + path);
     return r.json();
   }
