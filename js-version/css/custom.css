@@ -405,3 +405,40 @@
     .reviews-layout { grid-template-columns: 1fr; }
     .review-form-box { position: static; }
 }
+
+
+/* ========== ШАПКА: не даём пунктам наезжать ========== */
+.header .container {
+    gap: 32px;
+}
+
+.nav ul {
+    gap: 22px !important;
+}
+
+.nav a {
+    font-size: 12px !important;
+    letter-spacing: 1px !important;
+}
+
+.header-actions {
+    flex-shrink: 0;
+}
+
+.header-actions a {
+    padding: 9px 18px !important;
+    font-size: 11px !important;
+}
+
+.logo img {
+    height: 46px !important;
+}
+
+@media (max-width: 1200px) {
+    .nav ul { gap: 16px !important; }
+    .nav a { font-size: 11px !important; letter-spacing: .5px !important; }
+}
+
+@media (max-width: 1000px) {
+    .header-actions { display: none; }
+}

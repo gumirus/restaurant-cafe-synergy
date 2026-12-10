@@ -127,7 +127,50 @@ const App = (() => {
     nums.forEach(n => io.observe(n));
   }
 
+  /* Подсветка активного пункта меню (с учётом якорей) */
+  function navLinks() {
+    const nav = document.getElementById('mainNav') || document.querySelector('.nav');
+    return nav ? [...nav.querySelectorAll('a')] : [];
+  }
+
+  function highlightNav() {
+    const path = location.pathname.split('/').pop() || 'index.html';
+    const hash = location.hash || '';
+    const links = navLinks();
+    links.forEach(l => l.classList.remove('active'));
+    if (!links.length) return;
+
+    /* 1. Якорь на текущей странице */
+    if (hash) {
+      const byAnchor = links.find(a => {
+        const href = a.getAttribute('href') || '';
+        const [file, frag] = href.split('#');
+        const target = file || 'index.html';
+        return target === path && ('#' + (frag || '')) === hash;
+      });
+      if (byAnchor) { byAnchor.classList.add('active'); return; }
+    }
+
+    /* 2. Обычная страница */
+    const byPage = links.find(a => (a.getAttribute('href') || '') === path);
+    if (byPage) byPage.classList.add('active');
+  }
+
+  /* Пересчёт при смене якоря */
+  window.addEventListener('hashchange', highlightNav);
+
+  /* Клик по якорной ссылке на той же странице */
+  function initAnchorNav() {
+    navLinks().forEach(link => {
+      if ((link.getAttribute('href') || '').includes('#')) {
+        link.addEventListener('click', () => setTimeout(highlightNav, 10));
+      }
+    });
+  }
+
   function init() {
+    highlightNav();
+    initAnchorNav();
     initBurger();
     initFadeIn();
     initCounters();
