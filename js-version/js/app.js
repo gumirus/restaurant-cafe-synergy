@@ -181,6 +181,7 @@ const App = (() => {
     lightboxEl.className = 'lightbox';
     lightboxEl.id = 'lightbox';
     lightboxEl.innerHTML = `
+      <div class="lightbox-bg" id="lightboxBg"></div>
       <button class="lightbox-close" type="button" aria-label="Закрыть">&times;</button>
       <div class="lightbox-hint">Нажмите в любом месте, чтобы закрыть</div>
       <img src="" alt="" id="lightboxImg">
@@ -204,6 +205,8 @@ const App = (() => {
     const el = ensureLightbox();
     el.querySelector('#lightboxImg').src = src;
     el.querySelector('#lightboxImg').alt = caption || '';
+    const bg = el.querySelector('#lightboxBg');
+    if (bg) bg.style.backgroundImage = `url("${src}")`;
     el.querySelector('#lightboxCaption').textContent = caption || '';
     el.classList.add('active');
     document.body.style.overflow = 'hidden';

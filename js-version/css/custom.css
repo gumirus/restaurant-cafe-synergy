@@ -3338,3 +3338,79 @@
     .lightbox img { max-width: 98vw; max-height: 88vh; border-radius: 6px; }
     .lightbox-close { top: 12px; right: 12px; width: 40px; height: 40px; font-size: 22px; }
 }
+
+
+/* ========== ЛАЙТБОКС: фото на весь экран ========== */
+.lightbox {
+    padding: 0 !important;
+}
+
+.lightbox img {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    object-fit: cover !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Кнопка и подписи поверх фото */
+.lightbox-close {
+    background: rgba(0, 0, 0, .55) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, .3) !important;
+}
+
+.lightbox-caption {
+    background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+    padding: 30px 20px 22px !important;
+    font-size: 15px !important;
+    color: #fff !important;
+}
+
+.lightbox-hint {
+    text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+}
+
+@media (max-width: 600px) {
+    .lightbox img {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        border-radius: 0 !important;
+    }
+}
+
+
+/* ========== ЛАЙТБОКС: фото целиком в рамке (итог) ========== */
+.lightbox {
+    padding: 24px !important;
+}
+
+.lightbox img {
+    width: auto !important;
+    height: auto !important;
+    max-width: 94vw !important;
+    max-height: 90vh !important;
+    object-fit: contain !important;
+    border-radius: 10px !important;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, .8) !important;
+}
+
+.lightbox-caption {
+    background: none !important;
+    padding: 0 20px 4px !important;
+    color: rgba(255, 255, 255, .85) !important;
+    font-size: 14px !important;
+}
+
+@media (max-width: 600px) {
+    .lightbox { padding: 10px !important; }
+    .lightbox img {
+        max-width: 96vw !important;
+        max-height: 86vh !important;
+        border-radius: 6px !important;
+    }
+}
