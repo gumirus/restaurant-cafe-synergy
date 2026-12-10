@@ -336,26 +336,17 @@ const App = (() => {
     if (!link) return;
 
     if (session && session.name) {
-      link.href = 'profile.html';
-      link.textContent = session.name.split(' ')[0];
-      link.classList.add('user-link');
-
-      /* Админу — ссылка на панель */
       const users = storage.get('tk_users', []);
       const user = users.find(u =>
         (u.login || '').toLowerCase() === (session.login || '').toLowerCase());
 
-      if (user && user.role === 'admin') {
-        let panel = holder.querySelector('.admin-link');
-        if (!panel) {
-          panel = document.createElement('a');
-          panel.href = 'admin.html';
-          panel.className = 'btn-outline admin-link';
-          panel.textContent = 'Панель';
-          panel.style.marginRight = '8px';
-          holder.insertBefore(panel, link);
-        }
-      }
+      const isAdmin = user && user.role === 'admin';
+
+      /* Админу — сразу в панель, клиентского профиля у него нет */
+      link.href = isAdmin ? 'admin.html' : 'profile.html';
+      link.textContent = isAdmin ? 'Панель' : session.name.split(' ')[0];
+      link.classList.add('user-link');
+      if (isAdmin) link.classList.add('admin-entry-link');
     } else {
       link.href = 'login.html';
       link.textContent = 'Войти';

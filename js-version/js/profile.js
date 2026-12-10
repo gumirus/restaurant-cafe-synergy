@@ -16,6 +16,18 @@
   function init() {
     session = App.storage.get(SESSION_KEY, null);
 
+    /* Админ в клиентский профиль не ходит — у него своя панель */
+    if (session) {
+      const users = App.storage.get(USERS_KEY, []);
+      const me = users.find(u =>
+        (u.login || '').toLowerCase() === (session.login || '').toLowerCase());
+      if (me && me.role === 'admin') {
+        location.replace('admin.html');
+        return;
+      }
+    }
+
+
     if (!session) {
       document.getElementById('guestView').style.display = '';
       document.getElementById('profileView').style.display = 'none';
