@@ -492,6 +492,22 @@
         <div class="admin-panel-head"><h2>⚙️ Профиль администратора</h2></div>
         <div class="admin-panel-body">
           <form id="adminProfileForm">
+
+            <div class="admin-field">
+              <label>Фото профиля</label>
+              <div class="photo-upload-block">
+                <div class="photo-preview photo-preview-round" id="apPreview">
+                  ${u.avatar ? `<img src="${esc(u.avatar)}" alt="">` : '<span>' + esc((u.name || 'A')[0].toUpperCase()) + '</span>'}
+                </div>
+                <div class="photo-upload-actions">
+                  <button type="button" class="admin-btn admin-btn-sm" id="apPickPhoto">📁 Загрузить фото</button>
+                  ${u.avatar ? '<button type="button" class="admin-btn admin-btn-sm admin-btn-danger" id="apClearPhoto">Удалить</button>' : ''}
+                  <div class="photo-hint">JPG или PNG. Обрежется в круг 400×400.</div>
+                </div>
+              </div>
+              <input type="hidden" id="apAvatar" value="${esc(u.avatar || '')}">
+            </div>
+
             <div class="admin-field">
               <label>Имя</label>
               <input type="text" id="apName" value="${esc(u.name || '')}">
@@ -605,7 +621,78 @@
 
     if (name === 'profile') {
       $('#adminProfileForm')?.addEventListener('submit', saveAdminProfile);
+
+      $('#apPickPhoto')?.addEventListener('click', () => {
+        pickImage(400, dataUrl => {
+          $('#apAvatar').value = dataUrl;
+          $('#apPreview').innerHTML = `<img src="${dataUrl}" alt="">`;
+        });
+      });
+
+      $('#apClearPhoto')?.addEventListener('click', () => {
+        $('#apAvatar').value = '';
+        const name = $('#apName')?.value || 'A';
+        $('#apPreview').innerHTML = `<span>${name[0].toUpperCase()}</span>`;
+        $('#apClearPhoto').style.display = 'none';
+      });
     }
+  }
+
+
+  /* ---------- Загрузка фото с компьютера ---------- */
+  function pickImage(maxSize, onDone) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+    input.style.display = 'none';
+    document.body.appendChild(input);
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (!file) { input.remove(); return; }
+
+      if (!file.type.startsWith('image/')) {
+        toast('Выберите изображение', 'error');
+        input.remove();
+        return;
+      }
+      if (file.size > 8 * 1024 * 1024) {
+        toast('Файл больше 8 МБ', 'error');
+        input.remove();
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = new Image();
+        img.onload = () => {
+          const side = Math.min(img.width, img.height);
+          const sx = (img.width - side) / 2;
+          const sy = (img.height - side) / 2;
+
+          const canvas = document.createElement('canvas');
+          canvas.width = maxSize;
+          canvas.height = maxSize;
+          canvas.getContext('2d')
+            .drawImage(img, sx, sy, side, side, 0, 0, maxSize, maxSize);
+
+          onDone(canvas.toDataURL('image/jpeg', 0.85));
+          input.remove();
+        };
+        img.onerror = () => {
+          toast('Не удалось прочитать изображение', 'error');
+          input.remove();
+        };
+        img.src = ev.target.result;
+      };
+      reader.onerror = () => {
+        toast('Ошибка чтения файла', 'error');
+        input.remove();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    input.click();
   }
 
   /* ---------- CRUD: блюда ---------- */
@@ -638,8 +725,18 @@
             <input type="text" id="dfWeight" value="${d ? esc(d.weight || '') : ''}" placeholder="250 г">
           </div>
           <div class="admin-field">
-            <label>Картинка (путь)</label>
-            <input type="text" id="dfImage" value="${d ? esc(d.image || '') : 'images/dishes/'}" placeholder="images/dishes/steak.jpg">
+            <label>Фото блюда</label>
+            <div class="photo-upload-block">
+              <div class="photo-preview" id="dfPreview">
+                ${d && d.image ? `<img src="${esc(d.image)}" alt="">` : '<span>нет фото</span>'}
+              </div>
+              <div class="photo-upload-actions">
+                <button type="button" class="admin-btn admin-btn-sm" id="dfPickPhoto">📁 Загрузить фото</button>
+                <button type="button" class="admin-btn admin-btn-sm admin-btn-danger" id="dfClearPhoto" ${d && d.image ? '' : 'style="display:none"'}>Удалить</button>
+                <div class="photo-hint">JPG или PNG, до 8 МБ. Обрежется в квадрат.</div>
+              </div>
+            </div>
+            <input type="hidden" id="dfImage" value="${d ? esc(d.image || '') : ''}">
           </div>
         </div>
         <div class="admin-field">
@@ -653,6 +750,21 @@
       </form>`);
 
     $('#dfCancel').addEventListener('click', closeModal);
+
+    /* Загрузка фото блюда */
+    $('#dfPickPhoto').addEventListener('click', () => {
+      pickImage(800, dataUrl => {
+        $('#dfImage').value = dataUrl;
+        $('#dfPreview').innerHTML = `<img src="${dataUrl}" alt="">`;
+        $('#dfClearPhoto').style.display = '';
+      });
+    });
+
+    $('#dfClearPhoto').addEventListener('click', () => {
+      $('#dfImage').value = '';
+      $('#dfPreview').innerHTML = '<span>нет фото</span>';
+      $('#dfClearPhoto').style.display = 'none';
+    });
 
     $('#dishForm').addEventListener('submit', e => {
       e.preventDefault();
@@ -771,8 +883,15 @@
             <input type="text" id="sfExp" placeholder="5 лет опыта">
           </div>
           <div class="admin-field">
-            <label>Фото (путь)</label>
-            <input type="text" id="sfPhoto" placeholder="images/team/1-chef.jpg">
+            <label>Фото</label>
+            <div class="photo-upload-block">
+              <div class="photo-preview" id="sfPreview"><span>нет фото</span></div>
+              <div class="photo-upload-actions">
+                <button type="button" class="admin-btn admin-btn-sm" id="sfPickPhoto">📁 Загрузить фото</button>
+                <div class="photo-hint">JPG или PNG. Обрежется в квадрат 500×500.</div>
+              </div>
+            </div>
+            <input type="hidden" id="sfPhoto" value="">
           </div>
         </div>
         <div class="admin-form-actions">
@@ -782,6 +901,14 @@
       </form>`);
 
     $('#sfCancel').addEventListener('click', closeModal);
+
+    /* Загрузка фото сотрудника */
+    $('#sfPickPhoto').addEventListener('click', () => {
+      pickImage(500, dataUrl => {
+        $('#sfPhoto').value = dataUrl;
+        $('#sfPreview').innerHTML = `<img src="${dataUrl}" alt="">`;
+      });
+    });
     $('#staffForm').addEventListener('submit', e => {
       e.preventDefault();
       const name = $('#sfName').value.trim();
@@ -887,6 +1014,10 @@
     users[idx].name = $('#apName').value.trim();
     users[idx].phone = $('#apPhone').value.trim();
     users[idx].bio = $('#apBio').value.trim();
+
+    const avatar = $('#apAvatar')?.value || '';
+    if (avatar) users[idx].avatar = avatar;
+    else delete users[idx].avatar;
 
     if (!users[idx].name) { toast('Имя не может быть пустым', 'error'); return; }
 
